@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisão · Gestão de Processos — FGV MBA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#FAF9F6;--bg-card:#FFFFFF;--bg-surface:#F3F1EC;--bg-accent:#E8E4DB;
+--text-primary:#1A1A18;--text-secondary:#5C5B56;--text-tertiary:#8A8985;
+--border:#DDD9D0;--border-light:#ECEAE4;
+--purple-50:#EEEDFE;--purple-400:#7F77DD;--purple-600:#534AB7;--purple-800:#3C3489;
+--amber-50:#FAEEDA;--amber-400:#BA7517;--amber-600:#854F0B;--amber-800:#633806;
+--teal-50:#E6F4F1;--teal-400:#1D9E75;--teal-600:#0F6E56;--teal-800:#085041;
+--blue-50:#E6F1FB;--blue-400:#378ADD;--blue-600:#185FA5;--blue-800:#0C447C;
+--rose-50:#FDE8EC;--rose-600:#C81E3A;
+--accent:#0F6E56;--accent-light:#E6F4F1;--accent-dark:#085041;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text-primary);font-family:'DM Sans',-apple-system,sans-serif;line-height:1.65;font-size:17px;}
+a{color:inherit;}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+.backlink{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-tertiary);text-decoration:none;display:inline-block;margin:28px 0 0;}
+.backlink:hover{color:var(--accent);}
+header.page{padding:24px 0 28px;border-bottom:1px solid var(--border);}
+header.page h1{font-family:'DM Serif Display',Georgia,serif;font-size:46px;line-height:1.1;font-weight:400;margin-bottom:14px;}
+.badge{font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.5px;background:var(--accent-light);color:var(--accent-dark);padding:5px 12px;border-radius:20px;font-weight:500;}
+.subtitle{color:var(--text-secondary);margin-top:14px;max-width:680px;}
+.meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-tertiary);margin-top:10px;}
+nav.sticky{position:sticky;top:0;z-index:50;background:rgba(250,249,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);margin-bottom:8px;}
+nav.sticky .wrap{display:flex;gap:6px;overflow-x:auto;padding:12px 24px;scrollbar-width:thin;}
+nav.sticky a{font-family:'JetBrains Mono',monospace;font-size:12px;text-decoration:none;color:var(--text-secondary);white-space:nowrap;padding:5px 11px;border-radius:6px;}
+nav.sticky a:hover{background:var(--accent-light);color:var(--accent-dark);}
+section{padding:38px 0;border-bottom:1px solid var(--border-light);}
+h2{font-family:'DM Serif Display',Georgia,serif;font-size:31px;font-weight:400;margin-bottom:20px;}
+h3{font-family:'DM Sans';font-size:20px;font-weight:600;margin:30px 0 14px;color:var(--text-primary);}
+p{margin-bottom:14px;}
+strong{font-weight:600;color:var(--text-primary);}
+em{color:inherit;}
+ul.plain,ol.plain{margin:0 0 14px 22px;color:var(--text-secondary);}
+ul.plain li,ol.plain li{margin-bottom:4px;}
+/* hero summary */
+.hero{background:var(--bg-card);border-top:4px solid var(--accent);border-radius:8px;padding:34px;margin:34px 0 8px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.hero .lbl{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);font-weight:600;}
+.hero p{font-size:19px;line-height:1.6;margin:14px 0 0;color:var(--text-secondary);}
+.hero .blocks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px;}
+.hero .blk{background:var(--accent-light);border-radius:6px;padding:12px 14px;}
+.hero .blk .n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);font-weight:600;}
+.hero .blk .t{font-weight:600;font-size:15px;color:var(--accent-dark);}
+/* callouts */
+.key{background:var(--purple-50);border-left:4px solid var(--purple-600);border-radius:0 8px 8px 0;padding:18px 22px;margin:22px 0;}
+.key .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--purple-800);font-weight:600;display:block;margin-bottom:6px;}
+.key p{margin:0 0 8px;color:var(--text-secondary);}
+.key p:last-child{margin-bottom:0;}
+.key p strong,.key li strong{color:var(--purple-800);}
+.key ul,.key ol{margin:8px 0 0 18px;color:var(--text-secondary);}
+.key li{margin-bottom:3px;}
+.exam{background:var(--amber-50);border:1px solid var(--amber-400);border-radius:8px;padding:18px 22px 18px 48px;margin:22px 0;position:relative;}
+.exam::before{content:"⚠";position:absolute;left:18px;top:16px;font-size:20px;}
+.exam .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--amber-800);font-weight:600;display:block;margin-bottom:6px;}
+.exam p{margin:0 0 8px;color:var(--amber-800);}
+.exam p:last-child{margin-bottom:0;}
+.exam ul,.exam ol{margin:6px 0 8px 18px;color:var(--amber-800);}
+.exam li{margin-bottom:3px;}
+.exam strong{color:var(--amber-800);}
+.exam table{margin:10px 0;}
+.exam th{background:var(--amber-600);}
+/* cards grid */
+.cards{display:grid;gap:16px;margin:20px 0;}
+.cards.c2{grid-template-columns:repeat(2,1fr);}
+.cards.c3{grid-template-columns:repeat(3,1fr);}
+.cards.c4{grid-template-columns:repeat(4,1fr);}
+.cards.c5{grid-template-columns:repeat(5,1fr);}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:20px;}
+.card h4{font-family:'DM Sans';font-size:17px;font-weight:600;margin-bottom:8px;color:var(--accent);}
+.card .tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:4px;}
+.card p{font-size:15px;color:var(--text-secondary);margin:0;}
+.card p+p{margin-top:8px;}
+.card ul{margin:8px 0 0 16px;font-size:15px;color:var(--text-secondary);}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0;}
+.pillars.p5{grid-template-columns:repeat(5,1fr);gap:12px;}
+.pillar{background:var(--accent-light);border-radius:8px;padding:20px;}
+.pillar .n{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);font-weight:600;}
+.pillar h4{font-family:'DM Serif Display',Georgia,serif;font-size:21px;font-weight:400;margin:6px 0 8px;line-height:1.2;}
+.pillars.p5 .pillar h4{font-size:18px;}
+.pillar p{font-size:15px;color:var(--text-secondary);margin:0;}
+/* stepper */
+.stepper{margin:24px 0;}
+.step{display:flex;gap:18px;padding-bottom:22px;position:relative;}
+.step:not(:last-child)::before{content:"";position:absolute;left:17px;top:38px;bottom:0;width:2px;background:var(--border);}
+.step .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-family:'JetBrains Mono',monospace;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.step .body h4{margin:5px 0 4px;font-size:17px;}
+.step .body p{margin:0;font-size:15px;color:var(--text-secondary);}
+/* horizontal phases */
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg-card);}
+.phase{padding:18px;border-right:1px solid var(--border-light);position:relative;}
+.phase:last-child{border-right:none;}
+.phase .risk{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;font-weight:600;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:10px;}
+.phase h4{font-size:16px;font-weight:600;margin-bottom:4px;color:var(--accent-dark);}
+.phase .motto{font-family:'DM Serif Display',Georgia,serif;font-size:17px;font-style:italic;color:var(--accent);margin-bottom:8px;}
+.phase p{font-size:14px;color:var(--text-secondary);margin:0 0 6px;}
+.phase ul{margin:6px 0 0 16px;font-size:13.5px;color:var(--text-secondary);}
+.r-hi{background:var(--rose-50);color:var(--rose-600);}
+.r-mh{background:var(--amber-50);color:var(--amber-800);}
+.r-md{background:var(--blue-50);color:var(--blue-800);}
+.r-lo{background:var(--teal-50);color:var(--teal-800);}
+.phases-axis{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--text-tertiary);text-align:center;margin-top:-12px;margin-bottom:20px;}
+/* 2x2 quadrant */
+.quadwrap{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;gap:8px;margin:22px 0;}
+.quad-ylab{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary);text-align:center;}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.quad .q{border-radius:8px;padding:18px 20px;min-height:110px;}
+.quad .q .qn{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
+.quad .q h4{font-family:'DM Serif Display',Georgia,serif;font-size:22px;font-weight:400;margin:4px 0 6px;}
+.quad .q p{font-size:14px;margin:0;color:var(--text-secondary);}
+.q-teal{background:var(--teal-50);} .q-teal .qn,.q-teal h4{color:var(--teal-800);}
+.q-blue{background:var(--blue-50);} .q-blue .qn,.q-blue h4{color:var(--blue-800);}
+.q-amber{background:var(--amber-50);} .q-amber .qn,.q-amber h4{color:var(--amber-800);}
+.q-rose{background:var(--rose-50);} .q-rose .qn,.q-rose h4{color:var(--rose-600);}
+.q-purple{background:var(--purple-50);} .q-purple .qn,.q-purple h4{color:var(--purple-800);}
+.quad-xlab{grid-column:2;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary);}
+/* canvas */
+.canvas{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0;}
+.canvas .top{grid-column:1 / -1;display:grid;grid-template-columns:1fr 4fr;gap:8px;}
+.cv{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;}
+.cv .f{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--accent-dark);display:block;}
+.cv .s{font-size:12px;color:var(--text-tertiary);}
+.cvcol{display:flex;flex-direction:column;gap:8px;}
+.cvcol .qq{font-family:'DM Serif Display',Georgia,serif;font-size:20px;color:var(--accent);text-align:center;background:var(--accent-light);border-radius:8px;padding:8px;}
+/* concentric layers */
+.layers{display:grid;gap:10px;margin:22px 0;}
+.layer{border-radius:8px;padding:16px 20px;}
+.layer .ll{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:8px;}
+.layer .chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:5px 13px;font-size:14.5px;color:var(--text-primary);}
+.l1{background:var(--blue-50);} .l1 .ll{color:var(--blue-800);}
+.l2{background:var(--rose-50);} .l2 .ll{color:var(--rose-600);}
+.l3{background:var(--purple-50);} .l3 .ll{color:var(--purple-800);}
+/* wbs tree */
+.tree{margin:20px 0;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:20px 22px;font-size:15px;}
+.tree .root{font-weight:600;color:var(--accent-dark);margin-bottom:10px;font-family:'DM Serif Display',Georgia,serif;font-size:19px;}
+.tree ul{list-style:none;margin:0;padding-left:18px;border-left:2px solid var(--border-light);}
+.tree > ul{padding-left:0;border-left:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.tree > ul > li{background:var(--accent-light);border-radius:6px;padding:10px 12px;}
+.tree > ul > li > span{font-weight:600;color:var(--accent-dark);display:block;margin-bottom:4px;}
+.tree li li{color:var(--text-secondary);font-size:14px;padding:1px 0;}
+.tree li li > span{color:var(--text-primary);font-weight:500;}
+.tree.t6 > ul{grid-template-columns:repeat(3,1fr);}
+/* levels */
+.levels{display:grid;gap:6px;margin:20px 0;}
+.lvl{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:10px 14px;}
+.lvl .n{font-family:'JetBrains Mono',monospace;font-weight:600;color:#fff;background:var(--accent);border-radius:4px;text-align:center;padding:3px 0;font-size:13px;}
+.lvl .t{font-weight:600;}
+.lvl .g{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-tertiary);text-transform:uppercase;}
+.lvl.act{border-style:dashed;background:var(--bg-surface);}
+.lvl.act .n{background:var(--text-tertiary);}
+/* table */
+table{width:100%;border-collapse:collapse;margin:20px 0;background:var(--bg-card);border-radius:8px;overflow:hidden;border:1px solid var(--border);font-size:15px;}
+th{background:var(--accent);color:#fff;font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.5px;text-align:left;padding:12px 16px;font-weight:600;vertical-align:bottom;}
+td{padding:12px 16px;border-top:1px solid var(--border-light);color:var(--text-secondary);vertical-align:top;}
+td strong{color:var(--text-primary);}
+td.c,th.c{text-align:center;}
+tr.total td{background:var(--accent-light);color:var(--accent-dark);font-weight:600;}
+.table-scroll{overflow-x:auto;margin:20px 0;}
+.table-scroll table{margin:0;}
+table.compact{font-size:14px;}
+table.compact td,table.compact th{padding:9px 11px;}
+td.good{color:var(--teal-800);font-weight:600;}
+td.bad{color:var(--rose-600);font-weight:600;}
+/* bars */
+.bars{display:grid;gap:14px;margin:20px 0;}
+.bar .bl{font-size:14px;font-weight:600;margin-bottom:5px;}
+.bar .track{display:flex;height:26px;border-radius:5px;overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;}
+.bar .track span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;}
+.b-ok{background:var(--blue-600);color:#fff;}
+.b-part{background:var(--amber-50);color:var(--amber-800);}
+.b-fail{background:var(--rose-600);color:#fff;}
+.legend{display:flex;gap:16px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-secondary);flex-wrap:wrap;}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px;}
+/* deflist */
+.deflist{display:grid;gap:12px;margin:18px 0;}
+.defitem{background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;padding:14px 18px;}
+.defitem .t{font-weight:600;color:var(--accent);}
+.defitem .d{font-size:15px;color:var(--text-secondary);}
+/* note */
+.note{background:var(--bg-surface);border-radius:8px;padding:18px 22px;margin:20px 0;font-size:15px;color:var(--text-secondary);}
+.note .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary);font-weight:600;display:block;margin-bottom:6px;}
+.note strong{color:var(--text-primary);}
+.note p{margin:0 0 8px;} .note p:last-child{margin:0;}
+.note ul{margin:6px 0 0 18px;}
+.note li{margin-bottom:5px;}
+.formula{background:var(--bg-surface);border:1px dashed var(--border);border-radius:8px;padding:16px 20px;margin:16px 0;font-family:'JetBrains Mono',monospace;font-size:14.5px;color:var(--text-primary);overflow-x:auto;}
+/* letters (SMART / ERICA) */
+.letters{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 4px;}
+.letter{background:var(--bg-card);border-radius:8px;padding:14px;text-align:center;border:1px solid var(--border-light);}
+.letter .L{font-family:'DM Serif Display',Georgia,serif;font-size:34px;line-height:1;color:var(--purple-600);}
+.letter .w{font-weight:600;font-size:14px;margin:6px 0 4px;color:var(--purple-800);}
+.letter .x{font-size:13px;color:var(--text-secondary);}
+/* versus */
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0;}
+.vs{border-radius:8px;padding:20px;}
+.vs h4{font-family:'DM Serif Display',Georgia,serif;font-size:22px;font-weight:400;margin-bottom:8px;}
+.vs .fixed{font-family:'JetBrains Mono',monospace;font-size:12px;margin:8px 0;}
+.vs .fixed b{display:inline-block;padding:2px 8px;border-radius:4px;margin-right:6px;font-weight:600;}
+.vs p{font-size:15px;color:var(--text-secondary);margin:0 0 6px;}
+.vs-a{background:var(--blue-50);} .vs-a h4{color:var(--blue-800);}
+.vs-b{background:var(--teal-50);} .vs-b h4{color:var(--teal-800);}
+.fx{background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border);}
+.vr{background:transparent;color:var(--text-tertiary);border:1px dashed var(--border);}
+/* 353 */
+.s353{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0;}
+.s353 .col{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.s353 .hd{background:var(--accent);color:#fff;padding:14px 18px;}
+.s353 .hd .big{font-family:'DM Serif Display',Georgia,serif;font-size:40px;line-height:1;}
+.s353 .hd .nm{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1px;text-transform:uppercase;}
+.s353 .hd .sub{font-size:13px;opacity:.85;}
+.s353 ul{list-style:none;padding:12px 18px;}
+.s353 li{padding:7px 0;border-bottom:1px solid var(--border-light);font-size:15px;}
+.s353 li:last-child{border-bottom:none;}
+.s353 li.alt{color:var(--amber-800);}
+/* recall */
+.recall{background:var(--teal-50);border-left:4px solid var(--teal-600);border-radius:0 8px 8px 0;padding:16px 20px 16px 46px;margin:14px 0;position:relative;}
+.recall::before{content:"?";position:absolute;left:16px;top:14px;font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;color:var(--teal-600);}
+.recall p{margin:0;color:var(--teal-800);}
+.recall .rn{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--teal-600);font-weight:600;margin-right:6px;}
+.btn-rev{display:inline-block;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;background:var(--accent);color:#fff;padding:9px 16px;border-radius:6px;}
+.btn-rev:hover{background:var(--accent-dark);}
+.compl{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;background:var(--bg-accent);color:var(--text-secondary);padding:2px 7px;border-radius:4px;margin-right:4px;}
+@media(max-width:640px){
+header.page h1{font-size:34px;}
+body{font-size:16px;}
+h2{font-size:26px;}
+.hero{padding:24px 20px;}
+.hero .blocks,.cards.c2,.cards.c3,.cards.c4,.cards.c5,.pillars,.pillars.p5,.phases,.versus,.s353,.letters,.tree > ul,.tree.t6 > ul{grid-template-columns:1fr;}
+.phase{border-right:none;border-bottom:1px solid var(--border-light);}
+.canvas{grid-template-columns:1fr 1fr;}
+.canvas .top{grid-template-columns:1fr;}
+.quad .q h4{font-size:18px;}
+.quad .q{padding:14px;}
+.lvl{grid-template-columns:40px 1fr;}
+.lvl .g{grid-column:2;}
+}
+.letters.l3{grid-template-columns:repeat(3,1fr);}
+.letters.l6{grid-template-columns:repeat(6,1fr);}
+/* value chain */
+.chain{display:grid;grid-template-columns:1fr 1fr 2.2fr 1fr 1fr 1fr;gap:8px;margin:22px 0;}
+.chain .col{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px;}
+.chain .col .h{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--accent-dark);display:block;margin-bottom:6px;}
+.chain .col ul{list-style:none;font-size:13.5px;color:var(--text-secondary);}
+.chain .col li{padding:3px 0;border-bottom:1px solid var(--border-light);}
+.chain .col li:last-child{border-bottom:none;}
+.chain .proc{display:grid;gap:6px;}
+.chain .proc .row{border-radius:6px;padding:8px 10px;font-size:13.5px;color:var(--text-secondary);}
+.chain .proc .row b{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}
+.row.pri{background:var(--teal-50);} .row.pri b{color:var(--teal-800);}
+.row.apo{background:var(--blue-50);} .row.apo b{color:var(--blue-800);}
+.row.ctl{background:var(--amber-50);} .row.ctl b{color:var(--amber-800);}
+/* swimlane flow */
+.lanes{margin:22px 0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg-card);}
+.lane{display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid var(--border-light);}
+.lane:last-child{border-bottom:none;}
+.lane .ln{background:var(--accent-light);color:var(--accent-dark);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:12px;display:flex;align-items:center;}
+.lane .lf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px;font-size:13.5px;}
+.nd{border:1px solid var(--border);border-radius:6px;padding:4px 9px;background:var(--bg);}
+.nd.ev{border-radius:20px;background:var(--teal-50);border-color:var(--teal-400);color:var(--teal-800);}
+.nd.end{border-radius:20px;background:var(--rose-50);border-color:var(--rose-600);color:var(--rose-600);}
+.nd.gw{background:var(--amber-50);border-color:var(--amber-400);color:var(--amber-800);font-weight:600;}
+.ar{color:var(--text-tertiary);font-family:'JetBrains Mono',monospace;}
+/* video quote */
+.voice{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--amber-400);border-radius:0 8px 8px 0;padding:18px 22px;margin:20px 0;}
+.voice .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--amber-800);font-weight:600;display:block;margin-bottom:8px;}
+.voice p{color:var(--text-secondary);font-size:15.5px;margin:0 0 8px;}
+.voice .ts{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-tertiary);margin-right:6px;}
+@media(max-width:640px){
+.chain{grid-template-columns:1fr;}
+.lane{grid-template-columns:1fr;}
+.lane .ln{padding:8px 12px;}
+.letters.l3,.letters.l6{grid-template-columns:1fr 1fr;}
+}
+/* revisão */
+.btn-rev{display:inline-block;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;background:var(--accent);color:#fff;padding:9px 16px;border-radius:6px;}
+.btn-rev:hover{background:var(--accent-dark);}
+.crumbs{display:flex;gap:16px;flex-wrap:wrap;}
+.qz{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:20px 22px;margin:16px 0;}
+.qz .qh{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);font-weight:600;display:block;margin-bottom:8px;}
+.qz p{margin:0 0 10px;}
+.qz ol.alt{list-style:none;margin:0 0 12px;display:grid;gap:6px;}
+.qz ol.alt li{background:var(--bg-surface);border-radius:6px;padding:8px 12px;font-size:15px;color:var(--text-secondary);}
+.qz ol.alt li b{font-family:'JetBrains Mono',monospace;color:var(--text-primary);margin-right:6px;}
+details.ans{border-top:1px dashed var(--border);padding-top:10px;}
+details.ans summary{cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--teal-600);text-transform:uppercase;letter-spacing:.5px;}
+details.ans[open] summary{margin-bottom:8px;}
+details.ans p,details.ans ul{font-size:15px;color:var(--teal-800);margin:0 0 6px;}
+details.ans ul{margin-left:18px;}
+.disclaimer{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-tertiary);margin-top:6px;}
+</style>
+</head>
+<body>
+
+<div class="wrap crumbs">
+<a class="backlink" href="../../index.html">← FGV MBA</a>
+<a class="backlink" href="../index.html">← Gestão de Processos</a>
+</div>
+
+<header class="page">
+<div class="wrap">
+<h1>Revisão para a Prova · Gestão de Processos</h1>
+<span class="badge">Revisão</span>
+<p class="subtitle">Resumo objetivo do que mais cai, as pegadinhas do material e um simulado no estilo das provas de MBA da FGV. São 16 questões objetivas e 3 discursivas, todas com gabarito comentado. A primeira discursiva é a questão anunciada pelo professor.</p>
+<p class="meta">Prof. Frederico Steiner · Prova 70% + exercícios em sala 30%</p>
+</div>
+</header>
+
+<nav class="sticky">
+<div class="wrap">
+<a href="#r-prova">⚠ A questão aplicada</a>
+<a href="#r-fundamentos">Fundamentos</a>
+<a href="#r-sistemica">Visão sistêmica</a>
+<a href="#r-depor">DE x POR</a>
+<a href="#r-ciclo">Ciclo BPM</a>
+<a href="#r-notacoes">Notações</a>
+<a href="#r-melhoria">PDCA e MASP</a>
+<a href="#r-ferramentas">Ferramentas</a>
+<a href="#r-indicadores">Indicadores</a>
+<a href="#simulado">Simulado</a>
+<a href="#discursivas">Discursivas</a>
+</div>
+</nav>
+
+<div class="wrap">
+
+<div class="hero">
+<span class="lbl">◎ Como usar esta página</span>
+<p>Leia os blocos de resumo, com atenção aos alertas <strong>⚠ Cai na prova</strong>, que reúnem as pegadinhas. Depois faça o <a href="#simulado"><strong>simulado</strong></a> sem abrir o gabarito: escolha sua resposta e só então toque em <em>Ver gabarito</em>. Termine pela <a href="#discursivas"><strong>Discursiva 1</strong></a> e escreva a resposta de verdade, com um processo da sua empresa. Se travar num tema, volte à <a href="../index.html"><strong>página completa da disciplina</strong></a>.</p>
+</div>
+
+<!-- ============ PROVA ============ -->
+<section id="r-prova">
+<h2>1. A questão aplicada</h2>
+<div class="exam">
+<span class="lbl">Cai na prova · dito pelo professor em sala e em vídeo</span>
+<p>"Descreva um processo que poderia ser <strong>efetivamente melhorado dentro da sua empresa</strong>, como você proporia essa melhoria e <strong>como aplicaria as técnicas do curso</strong> nesse contexto."</p>
+<p>A prova é escrita e funciona como uma "checagem do seu aprendizado". Ela vale <strong>70%</strong> da nota; os exercícios feitos em sala valem os outros <strong>30%</strong>.</p>
+</div>
+<div class="stepper">
+<div class="step"><div class="num">1</div><div class="body"><h4>Contexto e escolha</h4><p>Diga qual é o processo, de que tipo é (primário, de apoio ou de controle) e por que é crítico para o cliente e para a estratégia.</p></div></div>
+<div class="step"><div class="num">2</div><div class="body"><h4>AS-IS</h4><p>Mapeie com SIPOC e BPMN com raias. Aponte os <strong>handoffs</strong> e o KPI atual.</p></div></div>
+<div class="step"><div class="num">3</div><div class="body"><h4>Problema e causa</h4><p>Priorize com a <strong>GUT</strong>. Ache a causa raiz com <strong>Ishikawa (6M)</strong> e os <strong>5 Porquês</strong>.</p></div></div>
+<div class="step"><div class="num">4</div><div class="body"><h4>TO-BE</h4><p>Descreva o novo fluxo: menos handoffs, controle embutido no processo, automação. Se houver várias soluções, priorize com a <strong>BASICO</strong>.</p></div></div>
+<div class="step"><div class="num">5</div><div class="body"><h4>Plano</h4><p>Monte o <strong>5W2H</strong>, avalie os riscos com o <strong>FMEA</strong>, comece por um <strong>piloto</strong> e cuide da gestão da mudança (pessoas).</p></div></div>
+<div class="step"><div class="num">6</div><div class="body"><h4>Medir e padronizar</h4><p>Compare os <strong>KPIs</strong> antes e depois, documente num <strong>POP</strong>, defina o dono do processo e gire o <strong>PDCA</strong>.</p></div></div>
+</div>
+<div class="note"><span class="lbl">Erros que custam nota</span>
+<ul>
+<li>Listar ferramentas soltas, sem aplicá-las ao caso.</li>
+<li>Atacar o sintoma e não a causa.</li>
+<li>Não ter indicador nem meta.</li>
+<li>Esquecer as pessoas: treinamento e resistência à mudança.</li>
+<li>Escolher um processo vago, como "melhorar a empresa".</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ FUNDAMENTOS ============ -->
+<section id="r-fundamentos">
+<h2>2. Fundamentos</h2>
+<div class="key"><span class="lbl">◆ Definição para decorar</span><p><strong>Processo</strong> (Rummler &amp; Brache) é um conjunto de atividades lógicas, relacionadas e sequenciais que, a partir de uma <strong>entrada</strong> de um fornecedor, <strong>agrega-lhe valor</strong> e produz uma <strong>saída</strong> para um cliente.</p><p><strong>BPM</strong> serve para identificar, desenhar, executar, documentar, medir, monitorar e controlar processos, automatizados ou não, alinhados à estratégia (CBOK v4).</p></div>
+<ul class="plain">
+<li><strong>Trilogia:</strong> pessoas, processos e tecnologia são interdependentes. Mudar uma parte afeta as outras.</li>
+<li><strong>7 razões do BPM:</strong> visão sistêmica (fim dos silos), eficiência, melhoria contínua, foco no cliente, agilidade e inovação, governança e conformidade, apoio à estratégia.</li>
+</ul>
+<div class="exam"><span class="lbl">Cai na prova · maturidade</span><p>A base dos modelos de maturidade é o <strong>CMM/CMMI</strong>. Os 5 níveis são: Inicial (caótico), Gerenciado (repetível), Definido (padronizado), Previsível (quantitativo) e Otimizado (melhoria contínua).</p><p>O <strong>COBIT começa em 0</strong>. Há também o BPMM (processos de negócio) e o PCMM (pessoas). Não existe um modelo único padrão.</p></div>
+</section>
+
+<!-- ============ SISTEMICA ============ -->
+<section id="r-sistemica">
+<h2>3. Visão sistêmica e tipologia</h2>
+<div class="cards c3">
+<div class="card"><span class="tag">Valor direto ao cliente</span><h4>Primários</h4><p>São interfuncionais e ponta a ponta; também chamados de essenciais ou finalísticos.</p></div>
+<div class="card"><span class="tag">Valor a outros processos</span><h4>Apoio</h4><p>Suportam os processos primários e também outros processos de apoio ou de gestão.</p></div>
+<div class="card"><span class="tag">Medir e controlar</span><h4>Controle</h4><p>Também chamados de gestão. Monitoram e administram o negócio e as metas.</p></div>
+</div>
+<div class="levels">
+<div class="lvl"><span class="n">1</span><span class="t">Sistema (empresa)</span></div>
+<div class="lvl"><span class="n">2</span><span class="t">Funções (MKT, Finanças, Produção, RH)</span></div>
+<div class="lvl"><span class="n">3</span><span class="t">Processos (Contas a Pagar, Tesouraria)</span></div>
+<div class="lvl"><span class="n">4</span><span class="t">Atividades (Conciliação, Pagamentos)</span></div>
+<div class="lvl"><span class="n">5</span><span class="t">Tarefas (Cadastrar fornecedor)</span></div>
+</div>
+<div class="exam"><span class="lbl">Cai na prova</span>
+<ul>
+<li><strong>Handoff</strong> é a transferência de responsabilidade entre pessoas ou áreas, e é onde o processo quebra. As raias (Rummler &amp; Brache) tornam os handoffs visíveis.</li>
+<li><strong>Cargo</strong> é a posição no organograma. <strong>Função</strong> é o conjunto de processos e entregas de uma pessoa ou área. <strong>Processo de trabalho</strong> é o conjunto de atividades sob responsabilidade de um profissional.</li>
+<li>Na cadeia de valor, o <strong>mercado receptor</strong> é o canal (franqueado, lojista) e o <strong>mercado consumidor</strong> é o usuário final.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ DE x POR ============ -->
+<section id="r-depor">
+<h2>4. Gestão DE x Gestão POR processos</h2>
+<div class="versus">
+<div class="vs vs-a"><h4>DE processos</h4><p>Gerencia <strong>um processo</strong>: mapeia, redesenha e melhora.</p><ul class="plain"><li>Foco em <strong>eficiência</strong></li><li>Ênfase na tarefa</li><li>"Os meios justificam os fins"</li><li>Cliente com menor relevância</li><li>Ferramentas: PDCA e Seis Sigma</li></ul></div>
+<div class="vs vs-b"><h4>POR processos</h4><p>Gerencia <strong>a organização inteira</strong> pelos processos.</p><ul class="plain"><li>Foco em eficiência <strong>e eficácia</strong></li><li>Ênfase no todo</li><li>"Os fins justificam os meios"</li><li>O <strong>cliente é decisivo</strong></li><li>Exige o fim dos feudos</li><li>Ferramentas Lean: Kanban, Jidoka, SMED</li></ul></div>
+</div>
+<div class="deflist">
+<div class="defitem"><div class="t">Dono do processo</div><div class="d">Responde pelo desempenho: eficácia e eficiência.</div></div>
+<div class="defitem"><div class="t">Sponsor (patrocinador)</div><div class="d">Executivo que define a visão e alinha à estratégia. <strong>Não atua operacionalmente.</strong></div></div>
+<div class="defitem"><div class="t">Steward · Analista · Controller</div><div class="d">O steward alinha a operação aos requisitos. O analista diagnostica de ponta a ponta. O controller cuida da conformidade e da auditoria.</div></div>
+</div>
+</section>
+
+<!-- ============ CICLO ============ -->
+<section id="r-ciclo">
+<h2>5. Ciclo de vida BPM e AS-IS / TO-BE</h2>
+<div class="pillars p5">
+<div class="pillar"><span class="n">01</span><h4>Alinhar à estratégia</h4><p>Decide quais processos mudam.</p></div>
+<div class="pillar"><span class="n">02</span><h4>Arquitetar mudanças</h4><p>AS-IS x TO-BE.</p></div>
+<div class="pillar"><span class="n">03</span><h4>Desenvolver iniciativas</h4><p>Simulação e piloto.</p></div>
+<div class="pillar"><span class="n">04</span><h4>Implementar</h4><p>Com ou sem BPMS.</p></div>
+<div class="pillar"><span class="n">05</span><h4>Medir o sucesso</h4><p>Tempo, custo, capacidade e qualidade.</p></div>
+</div>
+<div class="exam"><span class="lbl">Cai na prova · pegadinhas</span>
+<ul>
+<li>Os slides mostram <strong>5 fases</strong>. A apostila tem 6, porque acrescenta o <strong>Refinamento</strong>. Na prova, siga os slides e cite que o ciclo recomeça.</li>
+<li>O AS-IS x TO-BE fica na fase <strong>2 (Arquitetar mudanças)</strong>.</li>
+<li>Quando a amplitude da mudança é <strong>baixa</strong>, o caminho é <strong>To Be</strong>. Quando é <strong>alta</strong>, é <strong>Should Be</strong>. Os dois levam ao Novo Processo e daí ao <strong>Must Be</strong>.</li>
+<li>Pelo CBOK, a mudança deve ser abordada <strong>de fora para dentro (outside-in)</strong>, orientada ao cliente.</li>
+</ul>
+</div>
+<p><strong>ACSI:</strong> a retenção de clientes é de 92% com o problema resolvido, 84% sem problema algum e 46% com o problema não resolvido. Resolver bem fideliza mais do que não ter problema.</p>
+</section>
+
+<!-- ============ NOTACOES ============ -->
+<section id="r-notacoes">
+<h2>6. Notações e BPMN</h2>
+<div class="table-scroll"><table class="compact">
+<tr><th>Notação</th><th>Origem</th><th>Marca registrada</th></tr>
+<tr><td><strong>BPMN</strong></td><td>OMG</td><td>Pools, raias, gateways e eventos; serve a públicos diferentes</td></tr>
+<tr><td><strong>UML</strong></td><td>OMG</td><td>Requisitos de sistemas de informação</td></tr>
+<tr><td><strong>Fluxograma</strong></td><td>ANSI (1970)</td><td>Início/fim, atividade, decisão, conector</td></tr>
+<tr><td><strong>EPC</strong></td><td>ARIS</td><td>Evento → função → evento; operadores E, OU e XOU</td></tr>
+<tr><td><strong>IDEF</strong></td><td>FIPS (Força Aérea dos EUA)</td><td>Entradas, saídas, controles e mecanismos</td></tr>
+<tr><td><strong>VSM</strong></td><td>Lean</td><td>Lead time x tempo de valor agregado, OEE</td></tr>
+</table></div>
+<div class="exam"><span class="lbl">Cai na prova · BPMN</span>
+<ul>
+<li><strong>Fluxo de sequência</strong> é uma linha cheia, dentro do pool. <strong>Fluxo de mensagem</strong> é tracejado e liga pools diferentes.</li>
+<li>O gateway <strong>exclusivo (X)</strong> segue um só caminho. O <strong>paralelo (+)</strong> segue todos ao mesmo tempo. O <strong>inclusivo (O)</strong> segue um ou mais.</li>
+<li>Eventos são círculos: de início, intermediário (tempo, mensagem) e de fim.</li>
+<li>Regras de um bom fluxo: <strong>um verbo por caixa</strong>, verbo no presente e nada de executor genérico como "Matriz".</li>
+</ul>
+</div>
+<p><strong>Service Blueprint:</strong> as camadas são evidência física → ações do cliente → <em>linha de interação</em> → onstage → <em>linha de visibilidade</em> → backstage → <em>linha de interação interna</em> → processos de suporte.</p>
+<p><strong>Relationship Map:</strong> mostra as funções da empresa e as relações cliente-fornecedor entre elas, e revela três tipos de ruptura: relações que existem sem agregar valor, relações que faltam e relações que precisam de ajuste.</p>
+</section>
+
+<!-- ============ MELHORIA ============ -->
+<section id="r-melhoria">
+<h2>7. PDCA, MASP e DMAIC</h2>
+<div class="versus">
+<div class="vs vs-a"><h4>DMAIC</h4><p>Vem do <strong>Seis Sigma</strong>. Reduz variação e defeitos e serve a problemas <strong>complexos</strong>.</p><p>É estatístico e formal. Ferramentas: SIPOC, gráficos de controle, capabilidade.</p></div>
+<div class="vs vs-b"><h4>PDCA</h4><p>Vem do <strong>TQC, de Deming</strong>, e é a base do MASP e do MAMP. Serve à melhoria contínua e a problemas <strong>rotineiros</strong>.</p><p>É simples e ágil. Ferramentas: 5W2H, brainstorming, Pareto.</p></div>
+</div>
+<div class="exam"><span class="lbl">Cai na prova</span>
+<ul>
+<li>A análise de um processo <strong>começa pelo C (Check)</strong>: conhecer o processo, identificar e priorizar problemas e causas.</li>
+<li>As soluções e o plano de ação entram no <strong>A (Act)</strong> e no <strong>P (Plan)</strong>.</li>
+<li>A sequência é <strong>Processo → Problema → Causa → Solução</strong>.</li>
+<li>O <strong>PSP</strong> resolve um problema; o <strong>PMP</strong> melhora um processo existente.</li>
+<li>O MASP tem 8 etapas e o MAMP tem 18.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ FERRAMENTAS ============ -->
+<section id="r-ferramentas">
+<h2>8. Ferramentas: o que serve para quê</h2>
+<div class="table-scroll"><table class="compact">
+<tr><th>Ferramenta</th><th>Serve para</th><th>Detalhe de prova</th></tr>
+<tr><td><strong>SIPOC</strong></td><td>Conhecer o processo</td><td>Supplier, Input, Process, Output, Customer</td></tr>
+<tr><td><strong>5W1H</strong></td><td>Levantar dados e mapear</td><td>Sem o "How much"</td></tr>
+<tr><td><strong>5W2H(1S)</strong></td><td>Plano de ação</td><td>+ How much (+ Status). Ação com verbo no infinitivo e prazo com data</td></tr>
+<tr><td><strong>Pareto</strong></td><td>Priorizar problemas ou causas</td><td>80/20; quantitativo</td></tr>
+<tr><td><strong>GUT</strong></td><td>Priorizar <strong>problemas</strong></td><td>G×U×T, notas de 5 a 1, máximo 125. Desempate: G → U → T</td></tr>
+<tr><td><strong>BASICO</strong></td><td>Priorizar <strong>soluções</strong></td><td>Soma; o Investimento tem nota <strong>inversa</strong>. Desempate pela sigla CIBOSA</td></tr>
+<tr><td><strong>Ishikawa</strong></td><td>Identificar causas</td><td>6M do slide: Mão de obra, Materiais, Meio ambiente, Métodos, Máquinas, Medições</td></tr>
+<tr><td><strong>5 Porquês</strong></td><td>Chegar à causa raiz</td><td>Pergunte "por quê?" até a causa elementar</td></tr>
+<tr><td><strong>FMEA</strong></td><td>Riscos na implantação</td><td>Probabilidade × Impacto × Detectabilidade, antes e depois da ação</td></tr>
+<tr><td><strong>Brainstorming invertido</strong></td><td>Problemas potenciais</td><td>Alimenta o plano de contingência</td></tr>
+<tr><td><strong>Brainwriting 6-3-5</strong></td><td>Gerar ideias</td><td>6 pessoas, 3 ideias, 5 min. Protege os tímidos</td></tr>
+<tr><td><strong>Gráfico de controle</strong></td><td>Estabilidade do processo</td><td>Dentro ou fora dos limites estatísticos</td></tr>
+<tr><td><strong>Dispersão</strong></td><td>Correlação</td><td>Positiva, negativa ou nenhuma</td></tr>
+</table></div>
+<div class="exam"><span class="lbl">Cai na prova · pegadinhas</span>
+<ul>
+<li>A <strong>GUT não prioriza soluções</strong>; para isso existe a BASICO.</li>
+<li>No FMEA, <strong>maior detectabilidade significa menor risco</strong>, ao contrário das outras duas dimensões.</li>
+<li>Os 6M do slide incluem <strong>Medições</strong>. A apostila usa 7M, com Money e Management.</li>
+<li>Na GUTFI do evento, o total de segurança (900) supera o de transporte (720), embora o slide numere a prioridade na ordem das linhas.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ INDICADORES ============ -->
+<section id="r-indicadores">
+<h2>9. Indicadores</h2>
+<div class="table-scroll"><table class="compact">
+<tr><th>Tipo</th><th>Fórmula</th><th>Unidade</th></tr>
+<tr><td><strong>Qualidade</strong></td><td>Erros ÷ total produzido × 100</td><td>%</td></tr>
+<tr><td><strong>Produtividade</strong></td><td>Produzido ÷ recursos consumidos</td><td><strong>Nunca %</strong></td></tr>
+<tr><td><strong>Capacidade</strong></td><td>Produzido ÷ tempo</td><td>Unidades por tempo</td></tr>
+</table></div>
+<div class="exam"><span class="lbl">Cai na prova</span>
+<ul>
+<li><strong>Problema é a diferença entre o índice e o padrão.</strong></li>
+<li>Uma métrica isolada não é indicador: precisa de contexto de avaliação.</li>
+<li>Prefira o indicador de não qualidade (10% reprovados), que motiva a melhoria, ao positivo (90% aprovados), que acomoda.</li>
+<li><strong>Não use indicador para punir</strong>, senão os dados passam a ser manipulados.</li>
+<li>O objetivo de um indicador usa verbo de medição (medir, apurar), nunca "aumentar" ou "reduzir".</li>
+<li>Eficiência está ligada aos processos (fazer certo). Eficácia está ligada aos resultados (fazer a coisa certa).</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ SIMULADO ============ -->
+<section id="simulado">
+<h2>Simulado: questões objetivas</h2>
+<p class="disclaimer">Questões elaboradas no estilo típico das provas de MBA da FGV. Não é gabarito oficial.</p>
+
+<div class="qz"><span class="qh">Questão 01 · Conceito de processo</span>
+<p>Segundo Rummler &amp; Brache, um processo:</p>
+<ol class="alt"><li><b>a)</b>É o conjunto de cargos de um departamento.</li><li><b>b)</b>É um conjunto de atividades lógicas e sequenciais que, a partir de uma entrada de um fornecedor, agrega-lhe valor e produz uma saída para um cliente.</li><li><b>c)</b>É qualquer atividade executada exclusivamente por sistemas automatizados.</li><li><b>d)</b>É sinônimo de função organizacional.</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>b)</strong> O processo atravessa funções; não se confunde com cargo nem com função. Pelo CBOK, pode ser executado por pessoas <strong>e</strong> máquinas.</p></details></div>
+
+<div class="qz"><span class="qh">Questão 02 · Tipologia</span>
+<p>Na Fábrica de Bolos da Vovó, "homologar fornecedores" e "auditar lojas" são, respectivamente, processos:</p>
+<ol class="alt"><li><b>a)</b>Primário e de apoio</li><li><b>b)</b>De apoio e de controle</li><li><b>c)</b>De controle e primário</li><li><b>d)</b>Primário e primário</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>b)</strong> Homologar fornecedores viabiliza os processos primários, por isso é de apoio. Auditar lojas mede e controla, por isso é de controle. Os primários são os que o cliente percebe, como atender o pedido, produzir e embalar.</p></details></div>
+
+<div class="qz"><span class="qh">Questão 03 · DE x POR</span>
+<p>Uma empresa reorganiza o orçamento, os sistemas e as competências a partir dos seus processos de ponta a ponta, com um gestor responsável por cada fluxo. Isso caracteriza:</p>
+<ol class="alt"><li><b>a)</b>Gestão DE processos, porque o foco é a eficiência de uma tarefa.</li><li><b>b)</b>Gestão POR processos.</li><li><b>c)</b>Reengenharia pontual de um subprocesso.</li><li><b>d)</b>Gestão funcional departamentalizada.</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>b)</strong> A Gestão POR processos orienta sistemas, normas, competências e orçamento pelos processos, com prestação de contas por processo. A Gestão DE processos melhora um processo específico.</p></details></div>
+
+<div class="qz"><span class="qh">Questão 04 · Papéis</span>
+<p>O executivo que define a visão de BPM, assegura o alinhamento dos objetivos de desempenho à estratégia e <strong>não se envolve operacionalmente</strong> nos projetos de melhoria é o:</p>
+<ol class="alt"><li><b>a)</b>Dono do processo</li><li><b>b)</b>Analista de processos</li><li><b>c)</b>Líder de processos (sponsor)</li><li><b>d)</b>Steward</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>c)</strong> O dono do processo responde pelo desempenho do processo. O steward alinha a operação aos requisitos. O analista diagnostica e prioriza mudanças.</p></details></div>
+
+<div class="qz"><span class="qh">Questão 05 · Handoff</span>
+<p>O principal ganho de modelar um processo com raias (swimlanes) é:</p>
+<ol class="alt"><li><b>a)</b>Eliminar a necessidade de indicadores.</li><li><b>b)</b>Tornar visíveis os pontos em que a responsabilidade é transferida entre executores.</li><li><b>c)</b>Garantir que não existam silos, em qualquer caso.</li><li><b>d)</b>Substituir a notação BPMN.</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>b)</strong> As raias explicitam os handoffs. A alternativa (c) está errada: a apostila alerta que raias podem até <strong>preservar a mentalidade de silo</strong>. A (d) também, porque raias não são uma notação e são usadas dentro do BPMN.</p></details></div>
+
+<div class="qz"><span class="qh">Questão 06 · Ciclo BPM</span>
+<p>Em qual fase do ciclo de vida BPM (CBOK) ocorre a modelagem e a análise AS-IS x TO-BE?</p>
+<ol class="alt"><li><b>a)</b>Alinhamento à estratégia e metas</li><li><b>b)</b>Arquitetar mudanças</li><li><b>c)</b>Implementar mudanças</li><li><b>d)</b>Medir o sucesso</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>b)</strong> A fase 1 decide <em>quais</em> processos mudam. A fase 2 entende o AS-IS x TO-BE, modela, analisa e prioriza.</p></details></div>
+
+<div class="qz"><span class="qh">Questão 07 · Should Be</span>
+<p>Diante de uma necessidade de mudança de <strong>alta amplitude</strong>, o processo atual deve ser redesenhado para o:</p>
+<ol class="alt"><li><b>a)</b>As Is</li><li><b>b)</b>To Be</li><li><b>c)</b>Should Be</li><li><b>d)</b>Must Be, diretamente, sem passar por um novo processo</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>c)</strong> Pelo slide, amplitude alta leva ao Should Be e amplitude baixa leva ao To Be. Os dois geram o Novo Processo, que depois chega ao Must Be.</p></details></div>
+
+<div class="qz"><span class="qh">Questão 08 · Notações</span>
+<p>Assinale a associação <strong>correta</strong> entre notação e origem:</p>
+<ol class="alt"><li><b>a)</b>EPC: OMG</li><li><b>b)</b>BPMN: ANSI</li><li><b>c)</b>EPC: ARIS; BPMN e UML: OMG</li><li><b>d)</b>IDEF: Lean Manufacturing</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>c)</strong> O fluxograma é padrão ANSI. O IDEF é padrão FIPS, criado pela Força Aérea dos EUA. O VSM vem do Lean.</p></details></div>
+
+<div class="qz"><span class="qh">Questão 09 · BPMN</span>
+<p>No BPMN do grupo, o BOLOSYSTEM foi modelado como um pool separado da Loja. A comunicação "Registrar pagamento → BOLOSYSTEM" deve ser representada por:</p>
+<ol class="alt"><li><b>a)</b>Fluxo de sequência (linha cheia)</li><li><b>b)</b>Fluxo de mensagem (tracejado)</li><li><b>c)</b>Gateway paralelo</li><li><b>d)</b>Associação de artefato</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>b)</strong> Entre pools diferentes, a comunicação é sempre um fluxo de mensagem. O fluxo de sequência só liga elementos dentro de um mesmo pool.</p></details></div>
+
+<div class="qz"><span class="qh">Questão 10 · PDCA</span>
+<p>Pela apostila, a <strong>análise</strong> de um processo (conhecer, identificar e priorizar problemas e causas) corresponde à etapa:</p>
+<ol class="alt"><li><b>a)</b>P (Plan)</li><li><b>b)</b>D (Do)</li><li><b>c)</b>C (Check)</li><li><b>d)</b>A (Act)</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>c)</strong> Para analisar, é preciso verificar como o processo ocorre. A melhoria (soluções e plano de ação) fica em A e P.</p></details></div>
+
+<div class="qz"><span class="qh">Questão 11 · DMAIC x PDCA</span>
+<p>Um problema complexo de variação dimensional numa linha de usinagem, que exige diagnóstico profundo e controle estatístico, é mais adequado ao:</p>
+<ol class="alt"><li><b>a)</b>PDCA, por ser mais simples e ágil.</li><li><b>b)</b>DMAIC, do Seis Sigma.</li><li><b>c)</b>Brainstorming não estruturado.</li><li><b>d)</b>5W2H.</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>b)</strong> O DMAIC foca na redução de variação e defeitos, com análise estatística. O PDCA atende melhor problemas rotineiros e ciclos rápidos.</p></details></div>
+
+<div class="qz"><span class="qh">Questão 12 · Matriz GUT</span>
+<p>Um problema recebeu G = 4, U = 5 e T = 3. Sua pontuação GUT e o valor máximo possível são:</p>
+<ol class="alt"><li><b>a)</b>12 e 15</li><li><b>b)</b>60 e 125</li><li><b>c)</b>60 e 3.125</li><li><b>d)</b>4 e 5</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>b)</strong> 4 × 5 × 3 = 60, e o máximo é 5 × 5 × 5 = 125. A alternativa (a) soma em vez de multiplicar. O 3.125 da (c) é o máximo da GUTFI, que tem cinco critérios.</p></details></div>
+
+<div class="qz"><span class="qh">Questão 13 · BASICO</span>
+<p>Na Matriz BASICO, uma solução que exige investimento <strong>muito alto</strong> deve receber, no critério I:</p>
+<ol class="alt"><li><b>a)</b>Nota 5</li><li><b>b)</b>Nota 1</li><li><b>c)</b>Nota 3, por neutralidade</li><li><b>d)</b>Nenhuma nota, porque investimento não é critério</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>b)</strong> O Investimento tem nota inversamente proporcional: quanto maior o investimento, menor a nota. A prioridade é a <strong>soma</strong> das notas, e o desempate segue a sigla CIBOSA.</p></details></div>
+
+<div class="qz"><span class="qh">Questão 14 · FMEA</span>
+<p>No FMEA, mantidas a probabilidade e a severidade, aumentar a <strong>detectabilidade</strong> de uma falha faz o risco:</p>
+<ol class="alt"><li><b>a)</b>Aumentar</li><li><b>b)</b>Diminuir</li><li><b>c)</b>Permanecer igual, porque detecção não entra no cálculo</li><li><b>d)</b>Dobrar</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>b)</strong> Quanto mais fácil detectar a falha antes que ela cause dano, menor o risco. Pelo slide, mais probabilidade e mais severidade aumentam o risco; mais detectabilidade o diminui.</p></details></div>
+
+<div class="qz"><span class="qh">Questão 15 · Indicadores</span>
+<p>"80 páginas por digitalizador por hora" é um indicador de:</p>
+<ol class="alt"><li><b>a)</b>Qualidade, expresso em %</li><li><b>b)</b>Produtividade, que não pode ser expresso em %</li><li><b>c)</b>Capacidade, porque envolve tempo</li><li><b>d)</b>Satisfação do cliente</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>b)</strong> É o total produzido dividido pelos recursos consumidos, ou seja, produtividade. Como relaciona unidades diferentes, não pode virar percentual. Um indicador de capacidade seria "total produzido por tempo", sem os recursos.</p></details></div>
+
+<div class="qz"><span class="qh">Questão 16 · Assinale a incorreta</span>
+<p>Assinale a alternativa <strong>incorreta</strong>:</p>
+<ol class="alt"><li><b>a)</b>A Matriz GUT pode ser usada para priorizar soluções.</li><li><b>b)</b>O 5W1H serve para levantar dados; o 5W2H, para planos de ação.</li><li><b>c)</b>Problema é a diferença entre o índice obtido e o padrão.</li><li><b>d)</b>Indicadores não devem ser usados para punir pessoas.</li></ol>
+<details class="ans"><summary>Ver gabarito</summary><p><strong>a)</strong> A apostila é explícita: a GUT é qualitativa e só serve para priorizar <strong>problemas</strong>. Para priorizar soluções, usa-se a BASICO.</p></details></div>
+</section>
+
+<!-- ============ DISCURSIVAS ============ -->
+<section id="discursivas">
+<h2>Questões discursivas prováveis</h2>
+
+<div class="qz"><span class="qh">Discursiva 1 · A questão anunciada</span>
+<p>Descreva um processo que poderia ser melhorado na sua empresa e como você propõe essa melhoria, aplicando as técnicas da disciplina.</p>
+<details class="ans"><summary>Ver roteiro de resposta</summary>
+<ul>
+<li><strong>Escolha um processo concreto e delimitado.</strong> Exemplo: implantação de novos clientes do ERP, do contrato ao cliente operando. Classifique-o como <strong>primário</strong> e interfuncional e justifique pelo impacto no cliente e na estratégia.</li>
+<li><strong>AS-IS:</strong> descreva o SIPOC e o fluxo em raias (Comercial → Implantação → Suporte). Aponte os <strong>handoffs</strong> críticos e o KPI atual (por exemplo, o lead time em dias).</li>
+<li><strong>Problemas:</strong> levante-os com a equipe por brainstorming ou brainwriting e <strong>priorize com a GUT</strong>, mostrando o cálculo de um ou dois itens.</li>
+<li><strong>Causa raiz:</strong> use o Ishikawa (Método, Mão de obra, Medição, Materiais…) e os 5 Porquês, chegando a algo como "o handoff Comercial → Implantação não tem padrão".</li>
+<li><strong>TO-BE:</strong> mostre o que muda no fluxo, como a ficha de passagem e o checklist no fechamento, um controle embutido no processo e menos handoffs. Se houver várias soluções, use a <strong>BASICO</strong>.</li>
+<li><strong>Plano:</strong> monte uma linha de 5W2H completa, identifique um risco com FMEA e a ação preventiva correspondente, e comece por um <strong>piloto</strong>.</li>
+<li><strong>Medir e padronizar:</strong> defina os KPIs antes e depois, com meta (por exemplo, lead time −30%). Documente em POP, defina o dono do processo e gire o PDCA.</li>
+<li><strong>Pessoas:</strong> treinamento, comunicação e resistência à mudança. É a trilogia pessoas, processos e tecnologia.</li>
+</ul>
+<p>Veja o <a href="../index.html#exemplo">exemplo completo na página da disciplina</a>. Substitua os números pelos reais da sua empresa.</p>
+</details></div>
+
+<div class="qz"><span class="qh">Discursiva 2 · Gestão DE x POR</span>
+<p>Uma empresa familiar em crescimento, como a Fábrica de Bolos da Vovó, deve começar pela gestão DE ou POR processos? Justifique.</p>
+<details class="ans"><summary>Ver roteiro de resposta</summary>
+<ul>
+<li>Defina os dois conceitos. Na gestão DE, um processo é mapeado e melhorado, com foco em eficiência. Na gestão POR, a organização inteira é gerida pelos processos, com o cliente como decisivo e o fim dos feudos.</li>
+<li>Uma empresa departamentalizada <strong>dificilmente adota a gestão POR por completo</strong> de imediato.</li>
+<li>O caminho sugerido é começar pela gestão DE no processo central (pedido → produção → embalagem), com piloto, manual e KPIs, para gerar resultado e credibilidade.</li>
+<li>Em seguida, evoluir para a gestão POR: dono por processo ponta a ponta, governança, orçamento e sistemas (BOLOSYSTEM) orientados pelos processos.</li>
+<li>Conecte com maturidade (CMMI): sair do nível "inicial/caótico" para "gerenciado" e "definido".</li>
+</ul>
+</details></div>
+
+<div class="qz"><span class="qh">Discursiva 3 · Indicadores do processo</span>
+<p>Proponha três indicadores para o processo "pedido → produção → entrega" da Fábrica de Bolos, um de cada tipo, com fórmula e meta.</p>
+<details class="ans"><summary>Ver roteiro de resposta</summary>
+<ul>
+<li><strong>Qualidade:</strong> % de pedidos com reclamação = pedidos com reclamação ÷ total de pedidos × 100. Meta: abaixo de 2%. Use o lado da não conformidade, que motiva a melhoria.</li>
+<li><strong>Produtividade:</strong> bolos produzidos por confeiteiro por turno. <strong>Não</strong> se expressa em %.</li>
+<li><strong>Capacidade ou tempo:</strong> lead time médio do pagamento à entrega (min) ou pedidos atendidos por hora.</li>
+<li><strong>Controle embutido:</strong> % de bolos produzidos com venda registrada no BOLOSYSTEM. A meta é 100%, porque é a regra de ouro do CEO.</li>
+<li>Monte uma ficha para cada indicador: sigla, periodicidade, objetivo com verbo de medição, fonte, destino e responsável. E lembre: indicador não serve para punir.</li>
+</ul>
+</details></div>
+
+<p style="margin-top:28px"><a class="btn-rev" href="../index.html">← Voltar à página completa da disciplina</a></p>
+</section>
+
+</div>
+</body>
+</html>
