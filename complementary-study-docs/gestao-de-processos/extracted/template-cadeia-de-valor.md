@@ -1,0 +1,77 @@
+# Template — Mapeamento da Cadeia de Valor e Tipologia de Processos (exemplo do professor: Fábrica de Madeira Reciclada)
+
+## Slide 2
+
+- Principais
+- Insumos
+- Processos Primários
+- Processos Apoio
+- Processos Controle
+- Principais
+- Produtos / Outputs
+- Mercado Receptor
+- Mercado Consumidor
+- Mapeamento da Cadeia de Valor e Tipologia de Processos: EMPRESA
+- Principais
+- Fornecedores
+
+## Slide 3
+
+- Madeira reciclada (paletes, móveis usados, sobras de obra)
+- Ferragens (parafusos, dobradiças, rodízios)
+- Tintas e vernizes à base d’água
+- Cola ecológica
+- Embalagens sustentáveis
+- Mão de Obra
+- . Máquinas
+- Equipamentos
+- Outros
+- Principais
+- Insumos
+- Processos Primários
+- Processos Apoio
+- Processos Controle
+- .Móveis de madeira reciclada: mesas, cadeiras, estantes, racks, painéis
+- .Peças de decoração sustentáveis
+- .Projetos personalizados sob medida
+- Principais
+- Produtos / Outputs
+- .Lojas de móveis e decoração
+- .Arquitetos e designers de interiores
+- .Lojas colaborativas e feiras de design sustentável
+- Mercado Receptor
+- .Consumidores conscientes e ambientalmente responsáveis
+- Jovens e famílias que buscam estilo rústico e sustentável
+- Empresas e escritórios com foco ESG
+- Hotéis, cafeterias e restaurantes com estética
+- eco-friendly
+- Mercado Consumidor
+- Fábrica de Madeira Reciclada – Mapa Funcional da Cadeia de Valor
+- Cooperativas de reciclagem e catadores
+- independentesDemolidoras
+- e empresas de reformas
+- Fornecedores de ferragens, tintas e vernizes ecológicos
+- Transportadoras locais
+- Equtos
+- industriais e ferramentas.
+- Principais
+- Fornecedores
+- Logística Operacional
+- Produção
+- Engenharia de Produto / Design
+- Expedição e Entrega
+- Vendas/Comercial
+- Captação/Compras
+- Compras e Suprimentos
+- Manutenção
+- Recursos Humanos
+- Marketing e Comunicação
+- Pesquisa & Desenvolvimento (P&D)
+- Adm
+- /Financeiro
+- RH/Gente
+- SAC
+- ESG
+- Auditoria
+- Licenças
+- Compliance

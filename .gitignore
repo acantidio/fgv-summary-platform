@@ -10,6 +10,9 @@ complementary-study-docs/**/*.ppt
 complementary-study-docs/**/*.doc
 complementary-study-docs/**/*.zip
 complementary-study-docs/**/*.mp4
+complementary-study-docs/**/*.wav
+complementary-study-docs/**/*.m4a
+complementary-study-docs/**/*.mp3
 complementary-study-docs/**/*.png
 complementary-study-docs/**/*.jpg
 complementary-study-docs/**/*.jpeg

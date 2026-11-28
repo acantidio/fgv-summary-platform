@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestão de Processos (BPM) — FGV MBA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#FAF9F6;--bg-card:#FFFFFF;--bg-surface:#F3F1EC;--bg-accent:#E8E4DB;
+--text-primary:#1A1A18;--text-secondary:#5C5B56;--text-tertiary:#8A8985;
+--border:#DDD9D0;--border-light:#ECEAE4;
+--purple-50:#EEEDFE;--purple-400:#7F77DD;--purple-600:#534AB7;--purple-800:#3C3489;
+--amber-50:#FAEEDA;--amber-400:#BA7517;--amber-600:#854F0B;--amber-800:#633806;
+--teal-50:#E6F4F1;--teal-400:#1D9E75;--teal-600:#0F6E56;--teal-800:#085041;
+--blue-50:#E6F1FB;--blue-400:#378ADD;--blue-600:#185FA5;--blue-800:#0C447C;
+--rose-50:#FDE8EC;--rose-600:#C81E3A;
+--accent:#0F6E56;--accent-light:#E6F4F1;--accent-dark:#085041;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text-primary);font-family:'DM Sans',-apple-system,sans-serif;line-height:1.65;font-size:17px;}
+a{color:inherit;}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+.backlink{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-tertiary);text-decoration:none;display:inline-block;margin:28px 0 0;}
+.backlink:hover{color:var(--accent);}
+header.page{padding:24px 0 28px;border-bottom:1px solid var(--border);}
+header.page h1{font-family:'DM Serif Display',Georgia,serif;font-size:46px;line-height:1.1;font-weight:400;margin-bottom:14px;}
+.badge{font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.5px;background:var(--accent-light);color:var(--accent-dark);padding:5px 12px;border-radius:20px;font-weight:500;}
+.subtitle{color:var(--text-secondary);margin-top:14px;max-width:680px;}
+.meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-tertiary);margin-top:10px;}
+nav.sticky{position:sticky;top:0;z-index:50;background:rgba(250,249,246,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);margin-bottom:8px;}
+nav.sticky .wrap{display:flex;gap:6px;overflow-x:auto;padding:12px 24px;scrollbar-width:thin;}
+nav.sticky a{font-family:'JetBrains Mono',monospace;font-size:12px;text-decoration:none;color:var(--text-secondary);white-space:nowrap;padding:5px 11px;border-radius:6px;}
+nav.sticky a:hover{background:var(--accent-light);color:var(--accent-dark);}
+section{padding:38px 0;border-bottom:1px solid var(--border-light);}
+h2{font-family:'DM Serif Display',Georgia,serif;font-size:31px;font-weight:400;margin-bottom:20px;}
+h3{font-family:'DM Sans';font-size:20px;font-weight:600;margin:30px 0 14px;color:var(--text-primary);}
+p{margin-bottom:14px;}
+strong{font-weight:600;color:var(--text-primary);}
+em{color:inherit;}
+ul.plain,ol.plain{margin:0 0 14px 22px;color:var(--text-secondary);}
+ul.plain li,ol.plain li{margin-bottom:4px;}
+/* hero summary */
+.hero{background:var(--bg-card);border-top:4px solid var(--accent);border-radius:8px;padding:34px;margin:34px 0 8px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.hero .lbl{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);font-weight:600;}
+.hero p{font-size:19px;line-height:1.6;margin:14px 0 0;color:var(--text-secondary);}
+.hero .blocks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px;}
+.hero .blk{background:var(--accent-light);border-radius:6px;padding:12px 14px;}
+.hero .blk .n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);font-weight:600;}
+.hero .blk .t{font-weight:600;font-size:15px;color:var(--accent-dark);}
+/* callouts */
+.key{background:var(--purple-50);border-left:4px solid var(--purple-600);border-radius:0 8px 8px 0;padding:18px 22px;margin:22px 0;}
+.key .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--purple-800);font-weight:600;display:block;margin-bottom:6px;}
+.key p{margin:0 0 8px;color:var(--text-secondary);}
+.key p:last-child{margin-bottom:0;}
+.key p strong,.key li strong{color:var(--purple-800);}
+.key ul,.key ol{margin:8px 0 0 18px;color:var(--text-secondary);}
+.key li{margin-bottom:3px;}
+.exam{background:var(--amber-50);border:1px solid var(--amber-400);border-radius:8px;padding:18px 22px 18px 48px;margin:22px 0;position:relative;}
+.exam::before{content:"⚠";position:absolute;left:18px;top:16px;font-size:20px;}
+.exam .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--amber-800);font-weight:600;display:block;margin-bottom:6px;}
+.exam p{margin:0 0 8px;color:var(--amber-800);}
+.exam p:last-child{margin-bottom:0;}
+.exam ul,.exam ol{margin:6px 0 8px 18px;color:var(--amber-800);}
+.exam li{margin-bottom:3px;}
+.exam strong{color:var(--amber-800);}
+.exam table{margin:10px 0;}
+.exam th{background:var(--amber-600);}
+/* cards grid */
+.cards{display:grid;gap:16px;margin:20px 0;}
+.cards.c2{grid-template-columns:repeat(2,1fr);}
+.cards.c3{grid-template-columns:repeat(3,1fr);}
+.cards.c4{grid-template-columns:repeat(4,1fr);}
+.cards.c5{grid-template-columns:repeat(5,1fr);}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:20px;}
+.card h4{font-family:'DM Sans';font-size:17px;font-weight:600;margin-bottom:8px;color:var(--accent);}
+.card .tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:4px;}
+.card p{font-size:15px;color:var(--text-secondary);margin:0;}
+.card p+p{margin-top:8px;}
+.card ul{margin:8px 0 0 16px;font-size:15px;color:var(--text-secondary);}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0;}
+.pillars.p5{grid-template-columns:repeat(5,1fr);gap:12px;}
+.pillar{background:var(--accent-light);border-radius:8px;padding:20px;}
+.pillar .n{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);font-weight:600;}
+.pillar h4{font-family:'DM Serif Display',Georgia,serif;font-size:21px;font-weight:400;margin:6px 0 8px;line-height:1.2;}
+.pillars.p5 .pillar h4{font-size:18px;}
+.pillar p{font-size:15px;color:var(--text-secondary);margin:0;}
+/* stepper */
+.stepper{margin:24px 0;}
+.step{display:flex;gap:18px;padding-bottom:22px;position:relative;}
+.step:not(:last-child)::before{content:"";position:absolute;left:17px;top:38px;bottom:0;width:2px;background:var(--border);}
+.step .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-family:'JetBrains Mono',monospace;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.step .body h4{margin:5px 0 4px;font-size:17px;}
+.step .body p{margin:0;font-size:15px;color:var(--text-secondary);}
+/* horizontal phases */
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg-card);}
+.phase{padding:18px;border-right:1px solid var(--border-light);position:relative;}
+.phase:last-child{border-right:none;}
+.phase .risk{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;font-weight:600;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:10px;}
+.phase h4{font-size:16px;font-weight:600;margin-bottom:4px;color:var(--accent-dark);}
+.phase .motto{font-family:'DM Serif Display',Georgia,serif;font-size:17px;font-style:italic;color:var(--accent);margin-bottom:8px;}
+.phase p{font-size:14px;color:var(--text-secondary);margin:0 0 6px;}
+.phase ul{margin:6px 0 0 16px;font-size:13.5px;color:var(--text-secondary);}
+.r-hi{background:var(--rose-50);color:var(--rose-600);}
+.r-mh{background:var(--amber-50);color:var(--amber-800);}
+.r-md{background:var(--blue-50);color:var(--blue-800);}
+.r-lo{background:var(--teal-50);color:var(--teal-800);}
+.phases-axis{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--text-tertiary);text-align:center;margin-top:-12px;margin-bottom:20px;}
+/* 2x2 quadrant */
+.quadwrap{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;gap:8px;margin:22px 0;}
+.quad-ylab{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary);text-align:center;}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.quad .q{border-radius:8px;padding:18px 20px;min-height:110px;}
+.quad .q .qn{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
+.quad .q h4{font-family:'DM Serif Display',Georgia,serif;font-size:22px;font-weight:400;margin:4px 0 6px;}
+.quad .q p{font-size:14px;margin:0;color:var(--text-secondary);}
+.q-teal{background:var(--teal-50);} .q-teal .qn,.q-teal h4{color:var(--teal-800);}
+.q-blue{background:var(--blue-50);} .q-blue .qn,.q-blue h4{color:var(--blue-800);}
+.q-amber{background:var(--amber-50);} .q-amber .qn,.q-amber h4{color:var(--amber-800);}
+.q-rose{background:var(--rose-50);} .q-rose .qn,.q-rose h4{color:var(--rose-600);}
+.q-purple{background:var(--purple-50);} .q-purple .qn,.q-purple h4{color:var(--purple-800);}
+.quad-xlab{grid-column:2;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary);}
+/* canvas */
+.canvas{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0;}
+.canvas .top{grid-column:1 / -1;display:grid;grid-template-columns:1fr 4fr;gap:8px;}
+.cv{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;}
+.cv .f{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--accent-dark);display:block;}
+.cv .s{font-size:12px;color:var(--text-tertiary);}
+.cvcol{display:flex;flex-direction:column;gap:8px;}
+.cvcol .qq{font-family:'DM Serif Display',Georgia,serif;font-size:20px;color:var(--accent);text-align:center;background:var(--accent-light);border-radius:8px;padding:8px;}
+/* concentric layers */
+.layers{display:grid;gap:10px;margin:22px 0;}
+.layer{border-radius:8px;padding:16px 20px;}
+.layer .ll{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:8px;}
+.layer .chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:5px 13px;font-size:14.5px;color:var(--text-primary);}
+.l1{background:var(--blue-50);} .l1 .ll{color:var(--blue-800);}
+.l2{background:var(--rose-50);} .l2 .ll{color:var(--rose-600);}
+.l3{background:var(--purple-50);} .l3 .ll{color:var(--purple-800);}
+/* wbs tree */
+.tree{margin:20px 0;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:20px 22px;font-size:15px;}
+.tree .root{font-weight:600;color:var(--accent-dark);margin-bottom:10px;font-family:'DM Serif Display',Georgia,serif;font-size:19px;}
+.tree ul{list-style:none;margin:0;padding-left:18px;border-left:2px solid var(--border-light);}
+.tree > ul{padding-left:0;border-left:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.tree > ul > li{background:var(--accent-light);border-radius:6px;padding:10px 12px;}
+.tree > ul > li > span{font-weight:600;color:var(--accent-dark);display:block;margin-bottom:4px;}
+.tree li li{color:var(--text-secondary);font-size:14px;padding:1px 0;}
+.tree li li > span{color:var(--text-primary);font-weight:500;}
+.tree.t6 > ul{grid-template-columns:repeat(3,1fr);}
+/* levels */
+.levels{display:grid;gap:6px;margin:20px 0;}
+.lvl{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:10px 14px;}
+.lvl .n{font-family:'JetBrains Mono',monospace;font-weight:600;color:#fff;background:var(--accent);border-radius:4px;text-align:center;padding:3px 0;font-size:13px;}
+.lvl .t{font-weight:600;}
+.lvl .g{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-tertiary);text-transform:uppercase;}
+.lvl.act{border-style:dashed;background:var(--bg-surface);}
+.lvl.act .n{background:var(--text-tertiary);}
+/* table */
+table{width:100%;border-collapse:collapse;margin:20px 0;background:var(--bg-card);border-radius:8px;overflow:hidden;border:1px solid var(--border);font-size:15px;}
+th{background:var(--accent);color:#fff;font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.5px;text-align:left;padding:12px 16px;font-weight:600;vertical-align:bottom;}
+td{padding:12px 16px;border-top:1px solid var(--border-light);color:var(--text-secondary);vertical-align:top;}
+td strong{color:var(--text-primary);}
+td.c,th.c{text-align:center;}
+tr.total td{background:var(--accent-light);color:var(--accent-dark);font-weight:600;}
+.table-scroll{overflow-x:auto;margin:20px 0;}
+.table-scroll table{margin:0;}
+table.compact{font-size:14px;}
+table.compact td,table.compact th{padding:9px 11px;}
+td.good{color:var(--teal-800);font-weight:600;}
+td.bad{color:var(--rose-600);font-weight:600;}
+/* bars */
+.bars{display:grid;gap:14px;margin:20px 0;}
+.bar .bl{font-size:14px;font-weight:600;margin-bottom:5px;}
+.bar .track{display:flex;height:26px;border-radius:5px;overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;}
+.bar .track span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;}
+.b-ok{background:var(--blue-600);color:#fff;}
+.b-part{background:var(--amber-50);color:var(--amber-800);}
+.b-fail{background:var(--rose-600);color:#fff;}
+.legend{display:flex;gap:16px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-secondary);flex-wrap:wrap;}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px;}
+/* deflist */
+.deflist{display:grid;gap:12px;margin:18px 0;}
+.defitem{background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;padding:14px 18px;}
+.defitem .t{font-weight:600;color:var(--accent);}
+.defitem .d{font-size:15px;color:var(--text-secondary);}
+/* note */
+.note{background:var(--bg-surface);border-radius:8px;padding:18px 22px;margin:20px 0;font-size:15px;color:var(--text-secondary);}
+.note .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-tertiary);font-weight:600;display:block;margin-bottom:6px;}
+.note strong{color:var(--text-primary);}
+.note p{margin:0 0 8px;} .note p:last-child{margin:0;}
+.note ul{margin:6px 0 0 18px;}
+.note li{margin-bottom:5px;}
+.formula{background:var(--bg-surface);border:1px dashed var(--border);border-radius:8px;padding:16px 20px;margin:16px 0;font-family:'JetBrains Mono',monospace;font-size:14.5px;color:var(--text-primary);overflow-x:auto;}
+/* letters (SMART / ERICA) */
+.letters{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 4px;}
+.letter{background:var(--bg-card);border-radius:8px;padding:14px;text-align:center;border:1px solid var(--border-light);}
+.letter .L{font-family:'DM Serif Display',Georgia,serif;font-size:34px;line-height:1;color:var(--purple-600);}
+.letter .w{font-weight:600;font-size:14px;margin:6px 0 4px;color:var(--purple-800);}
+.letter .x{font-size:13px;color:var(--text-secondary);}
+/* versus */
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0;}
+.vs{border-radius:8px;padding:20px;}
+.vs h4{font-family:'DM Serif Display',Georgia,serif;font-size:22px;font-weight:400;margin-bottom:8px;}
+.vs .fixed{font-family:'JetBrains Mono',monospace;font-size:12px;margin:8px 0;}
+.vs .fixed b{display:inline-block;padding:2px 8px;border-radius:4px;margin-right:6px;font-weight:600;}
+.vs p{font-size:15px;color:var(--text-secondary);margin:0 0 6px;}
+.vs-a{background:var(--blue-50);} .vs-a h4{color:var(--blue-800);}
+.vs-b{background:var(--teal-50);} .vs-b h4{color:var(--teal-800);}
+.fx{background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border);}
+.vr{background:transparent;color:var(--text-tertiary);border:1px dashed var(--border);}
+/* 353 */
+.s353{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0;}
+.s353 .col{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.s353 .hd{background:var(--accent);color:#fff;padding:14px 18px;}
+.s353 .hd .big{font-family:'DM Serif Display',Georgia,serif;font-size:40px;line-height:1;}
+.s353 .hd .nm{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:1px;text-transform:uppercase;}
+.s353 .hd .sub{font-size:13px;opacity:.85;}
+.s353 ul{list-style:none;padding:12px 18px;}
+.s353 li{padding:7px 0;border-bottom:1px solid var(--border-light);font-size:15px;}
+.s353 li:last-child{border-bottom:none;}
+.s353 li.alt{color:var(--amber-800);}
+/* recall */
+.recall{background:var(--teal-50);border-left:4px solid var(--teal-600);border-radius:0 8px 8px 0;padding:16px 20px 16px 46px;margin:14px 0;position:relative;}
+.recall::before{content:"?";position:absolute;left:16px;top:14px;font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;color:var(--teal-600);}
+.recall p{margin:0;color:var(--teal-800);}
+.recall .rn{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--teal-600);font-weight:600;margin-right:6px;}
+.btn-rev{display:inline-block;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;text-decoration:none;background:var(--accent);color:#fff;padding:9px 16px;border-radius:6px;}
+.btn-rev:hover{background:var(--accent-dark);}
+.compl{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;background:var(--bg-accent);color:var(--text-secondary);padding:2px 7px;border-radius:4px;margin-right:4px;}
+@media(max-width:640px){
+header.page h1{font-size:34px;}
+body{font-size:16px;}
+h2{font-size:26px;}
+.hero{padding:24px 20px;}
+.hero .blocks,.cards.c2,.cards.c3,.cards.c4,.cards.c5,.pillars,.pillars.p5,.phases,.versus,.s353,.letters,.tree > ul,.tree.t6 > ul{grid-template-columns:1fr;}
+.phase{border-right:none;border-bottom:1px solid var(--border-light);}
+.canvas{grid-template-columns:1fr 1fr;}
+.canvas .top{grid-template-columns:1fr;}
+.quad .q h4{font-size:18px;}
+.quad .q{padding:14px;}
+.lvl{grid-template-columns:40px 1fr;}
+.lvl .g{grid-column:2;}
+}
+.letters.l3{grid-template-columns:repeat(3,1fr);}
+.letters.l6{grid-template-columns:repeat(6,1fr);}
+/* value chain */
+.chain{display:grid;grid-template-columns:1fr 1fr 2.2fr 1fr 1fr 1fr;gap:8px;margin:22px 0;}
+.chain .col{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px;}
+.chain .col .h{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--accent-dark);display:block;margin-bottom:6px;}
+.chain .col ul{list-style:none;font-size:13.5px;color:var(--text-secondary);}
+.chain .col li{padding:3px 0;border-bottom:1px solid var(--border-light);}
+.chain .col li:last-child{border-bottom:none;}
+.chain .proc{display:grid;gap:6px;}
+.chain .proc .row{border-radius:6px;padding:8px 10px;font-size:13.5px;color:var(--text-secondary);}
+.chain .proc .row b{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}
+.row.pri{background:var(--teal-50);} .row.pri b{color:var(--teal-800);}
+.row.apo{background:var(--blue-50);} .row.apo b{color:var(--blue-800);}
+.row.ctl{background:var(--amber-50);} .row.ctl b{color:var(--amber-800);}
+/* swimlane flow */
+.lanes{margin:22px 0;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg-card);}
+.lane{display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid var(--border-light);}
+.lane:last-child{border-bottom:none;}
+.lane .ln{background:var(--accent-light);color:var(--accent-dark);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;padding:12px;display:flex;align-items:center;}
+.lane .lf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px;font-size:13.5px;}
+.nd{border:1px solid var(--border);border-radius:6px;padding:4px 9px;background:var(--bg);}
+.nd.ev{border-radius:20px;background:var(--teal-50);border-color:var(--teal-400);color:var(--teal-800);}
+.nd.end{border-radius:20px;background:var(--rose-50);border-color:var(--rose-600);color:var(--rose-600);}
+.nd.gw{background:var(--amber-50);border-color:var(--amber-400);color:var(--amber-800);font-weight:600;}
+.ar{color:var(--text-tertiary);font-family:'JetBrains Mono',monospace;}
+/* video quote */
+.voice{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--amber-400);border-radius:0 8px 8px 0;padding:18px 22px;margin:20px 0;}
+.voice .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--amber-800);font-weight:600;display:block;margin-bottom:8px;}
+.voice p{color:var(--text-secondary);font-size:15.5px;margin:0 0 8px;}
+.voice .ts{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-tertiary);margin-right:6px;}
+@media(max-width:640px){
+.chain{grid-template-columns:1fr;}
+.lane{grid-template-columns:1fr;}
+.lane .ln{padding:8px 12px;}
+.letters.l3,.letters.l6{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<a class="backlink" href="../index.html">← FGV MBA</a>
+</div>
+
+<header class="page">
+<div class="wrap">
+<h1>Gestão de Processos (BPM)</h1>
+<span class="badge">✓ Concluído</span>
+<p class="subtitle">Gestão DE e POR processos, cadeia de valor e tipologia de processos, ciclo de vida BPM (CBOK), modelagem AS-IS/TO-BE com BPMN, ferramentas de análise e melhoria (MASP/PDCA, GUT, Ishikawa, 5W2H, FMEA) e indicadores de desempenho.</p>
+<p class="meta">Prof. Frederico Steiner · 24 h-aula · A1 Prova peso 7 + A2 Participação/trabalhos peso 3</p>
+</div>
+</header>
+
+<nav class="sticky">
+<div class="wrap">
+<a href="#prova">⚠ A Prova</a>
+<a href="#roteiro">Roteiro da questão</a>
+<a href="#exemplo">Exemplo Webgex</a>
+<a href="#bolos">Fábrica de Bolos</a>
+<a href="#cadeia">Cadeia de Valor</a>
+<a href="#dinamicas">Dinâmicas</a>
+<a href="#fundamentos">Fundamentos</a>
+<a href="#sistemica">Visão Sistêmica</a>
+<a href="#de-por">DE x POR</a>
+<a href="#ciclo">Ciclo BPM</a>
+<a href="#modelagem">AS-IS / TO-BE</a>
+<a href="#bpmn">Notações e BPMN</a>
+<a href="#melhoria">MASP e PDCA</a>
+<a href="#ferramentas">Ferramentas</a>
+<a href="#riscos">Plano e FMEA</a>
+<a href="#indicadores">Indicadores</a>
+<a href="#governanca">Governança</a>
+<a href="#recall">Recall</a>
+</div>
+</nav>
+
+<div class="wrap">
+
+<div class="hero">
+<span class="lbl">◎ Resumo da Disciplina</span>
+<p>Processo é um conjunto de atividades que, a partir de <strong>entradas</strong> de um fornecedor, <strong>agrega valor</strong> e entrega uma <strong>saída</strong> a um cliente. A disciplina vai do porquê (visão sistêmica, gestão <strong>DE</strong> x <strong>POR</strong> processos, cadeia de valor) ao como: mapear o <strong>AS-IS</strong> com BPMN e raias, priorizar problemas e achar a causa raiz (GUT, Ishikawa, 5 Porquês), desenhar o <strong>TO-BE</strong>, planejar a mudança (5W2H, FMEA) e medir com <strong>KPIs</strong> num PDCA contínuo. Na prova, uma questão pede para <a href="#roteiro"><strong>aplicar as técnicas a um processo real da sua empresa</strong></a>.</p>
+<div class="blocks">
+<div class="blk"><span class="n">01</span><div class="t">Fundamentos e visão sistêmica</div></div>
+<div class="blk"><span class="n">02</span><div class="t">Mapeamento e modelagem</div></div>
+<div class="blk"><span class="n">03</span><div class="t">Melhoria e solução de problemas</div></div>
+<div class="blk"><span class="n">04</span><div class="t">KPIs, pessoas e governança</div></div>
+</div>
+</div>
+
+<!-- ============ PROVA ============ -->
+<section id="prova">
+<h2>A Prova: o que o professor destacou</h2>
+
+<div class="exam">
+<span class="lbl">Cai na prova · questão anunciada pelo professor</span>
+<p><strong>"Descreva um processo que poderia ser melhorado na empresa e como propõe essa melhoria: como aplicaria as técnicas nesse seu contexto."</strong></p>
+<p>Não basta listar ferramentas. É preciso <strong>encadeá-las</strong> num roteiro aplicado a um processo concreto: mapear → identificar → priorizar → achar a causa → propor a solução → planejar → medir.</p>
+</div>
+
+<div class="voice">
+<span class="lbl">▶ Vídeo do professor sobre a avaliação · WhatsApp, 17/10/2026</span>
+<p><span class="ts">00:00</span>A questão pede um processo que poderia ser <strong>efetivamente melhorado dentro da sua empresa</strong>. Você deve dizer como <strong>faria e proporia</strong> a melhoria, descrever o <strong>processo de melhoria contínua</strong> e mostrar <strong>como aplicaria as técnicas do curso</strong> nesse contexto.</p>
+<p><span class="ts">00:17</span>A prova é <strong>escrita (dissertativa)</strong> e é "basicamente uma <strong>checagem do seu aprendizado</strong>": mostre que domina as técnicas aplicadas, não só as definições.</p>
+<p><span class="ts">00:17</span>A <strong>prova vale 70%</strong>. Os <strong>exercícios feitos em sala</strong> valem o restante, 30%.</p>
+<p style="font-size:13px;color:var(--text-tertiary);margin:0;">A transcrição é automática e tem 52 s. O vídeo começa no meio da frase, e a leitura acima interpreta trechos com erro de reconhecimento.</p>
+</div>
+
+
+<div class="table-scroll"><table class="compact">
+<tr><th>Avaliação</th><th>Descrição</th><th class="c">Peso</th></tr>
+<tr><td><strong>A1</strong></td><td>Prova individual</td><td class="c">7</td></tr>
+<tr><td><strong>A2</strong></td><td>Participação: trabalhos desenvolvidos em sala e entregues (Fábrica de Bolos: carta, cadeia de valor, BPMN)</td><td class="c">3</td></tr>
+<tr class="total"><td colspan="3">Nota Final = (A1 × 0,7) + (A2 × 0,3)</td></tr>
+</table></div>
+</section>
+
+<!-- ============ ROTEIRO ============ -->
+<section id="roteiro">
+<h2>Roteiro-modelo para a questão aplicada</h2>
+<p>A sequência é a do próprio material (apostila 2.3.5–2.3.6): <strong>Processo → Problema → Causa → Solução</strong>, organizada em PDCA. Use-a como esqueleto da resposta.</p>
+
+<div class="table-scroll">
+<table class="compact">
+<tr><th>#</th><th>Etapa</th><th>Pergunta que responde</th><th>Ferramentas do curso</th><th class="c">PDCA</th></tr>
+<tr><td>0</td><td><strong>Escolher e justificar o processo</strong></td><td>Por que importa para a estratégia e o cliente?</td><td>Cadeia de valor (primário/apoio/controle), alinhamento estratégico</td><td class="c">P</td></tr>
+<tr><td>1</td><td><strong>Conhecer o processo (AS-IS)</strong></td><td>Como é hoje, quem faz, onde quebra?</td><td>SIPOC, 5W1H, fluxograma/<strong>BPMN com raias</strong>, KPIs atuais, benchmarking</td><td class="c">C</td></tr>
+<tr><td>2</td><td><strong>Identificar problemas</strong></td><td>O que dá errado? O que irrita o cliente?</td><td>Indicadores, entrevistas, inspeção, brainstorming/brainwriting</td><td class="c">C</td></tr>
+<tr><td>3</td><td><strong>Priorizar problemas</strong></td><td>Qual atacar primeiro?</td><td><strong>Matriz GUT</strong>, Pareto, folha de verificação</td><td class="c">C</td></tr>
+<tr><td>4</td><td><strong>Identificar causas</strong></td><td>Por que acontece?</td><td><strong>Ishikawa (6M)</strong>, <strong>5 Porquês</strong></td><td class="c">C</td></tr>
+<tr><td>5</td><td><strong>Priorizar causas</strong></td><td>Quais causas pesam mais?</td><td>Pareto, votação, grupo nominal</td><td class="c">C</td></tr>
+<tr><td>6</td><td><strong>Identificar soluções (TO-BE)</strong></td><td>O que elimina a causa raiz?</td><td>Brainstorming, benchmarking, redesenho (menos handoffs, automação)</td><td class="c">A/P</td></tr>
+<tr><td>7</td><td><strong>Priorizar soluções</strong></td><td>Qual implantar primeiro?</td><td><strong>Matriz BASICO</strong></td><td class="c">A/P</td></tr>
+<tr><td>8</td><td><strong>Planejar a implantação</strong></td><td>Quem, o quê, quando, quanto?</td><td><strong>5W2H</strong>, piloto, gestão da mudança</td><td class="c">P</td></tr>
+<tr><td>9</td><td><strong>Prevenir problemas potenciais</strong></td><td>O que pode dar errado?</td><td><strong>FMEA</strong>, brainstorming invertido, plano de contingência</td><td class="c">P</td></tr>
+<tr><td>10</td><td><strong>Executar e medir</strong></td><td>Funcionou?</td><td>Piloto, treinamento, <strong>KPIs</strong> (tempo, custo, capacidade, qualidade)</td><td class="c">D/C</td></tr>
+<tr><td>11</td><td><strong>Padronizar e melhorar continuamente</strong></td><td>Como não voltar ao que era?</td><td><strong>POP</strong>, dono do processo, novo ciclo PDCA</td><td class="c">A</td></tr>
+</table>
+</div>
+
+<div class="key">
+<span class="lbl">◆ Conceito-chave · resposta em 6 parágrafos</span>
+<p><span class="compl">Complemento</span>Sugestão de estrutura para a resposta dissertativa:</p>
+<ol>
+<li><strong>Contexto:</strong> a empresa e o processo escolhido, seu tipo (primário/apoio/controle) e por que é crítico.</li>
+<li><strong>AS-IS:</strong> como funciona hoje, as raias e os handoffs, e o problema medido (KPI atual).</li>
+<li><strong>Priorização e causa raiz:</strong> GUT, depois Ishikawa e 5 Porquês.</li>
+<li><strong>TO-BE:</strong> o que muda no fluxo e por quê.</li>
+<li><strong>Plano:</strong> 5W2H, riscos (FMEA) e piloto.</li>
+<li><strong>Medição e padronização:</strong> KPIs e metas, POP, dono do processo, ciclo PDCA.</li>
+</ol>
+</div>
+
+<div class="exam">
+<span class="lbl">Cai na prova · o que o material valoriza</span>
+<ul>
+<li><strong>Visão ponta a ponta</strong>, com os handoffs entre áreas.</li>
+<li>Atacar a <strong>causa</strong> e não o sintoma. A apostila diz que um dos graves erros das equipes é "tentar resolver o problema e não atuar nas causas".</li>
+<li><strong>Indicadores antes x depois</strong> (AS-IS x TO-BE).</li>
+<li><strong>Pessoas:</strong> treinamento, piloto e gestão da mudança.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ EXEMPLO ============ -->
+<section id="exemplo">
+<h2>Exemplo resolvido: Unigex / ERP Webgex</h2>
+<div class="note"><span class="lbl">Complemento · exemplo ilustrativo</span>Construído para treinar a questão aplicada. Não é gabarito oficial e os números são hipotéticos: substitua pelos dados reais da operação.</div>
+
+<p><strong>Processo escolhido:</strong> implantação de novos clientes do ERP Webgex, do contrato assinado ao cliente operando. É um <strong>processo primário</strong>, que o cliente percebe diretamente, e <strong>interfuncional</strong>: passa por Comercial → Implantação/Projetos → Suporte → Financeiro.</p>
+
+<h3>1 · AS-IS em raias</h3>
+<div class="lanes">
+<div class="lane"><div class="ln">Comercial</div><div class="lf"><span class="nd ev">Contrato assinado</span><span class="ar">→</span><span class="nd">Repassa por e-mail/WhatsApp</span><span class="ar">⇢</span><span class="nd gw">handoff sem padrão</span></div></div>
+<div class="lane"><div class="ln">Implantação</div><div class="lf"><span class="nd">Agenda kick-off</span><span class="ar">→</span><span class="nd">Levanta dados (cadastros, fiscal)</span><span class="ar">→</span><span class="nd">Parametriza</span><span class="ar">→</span><span class="nd">Treina</span><span class="ar">→</span><span class="nd">Virada</span><span class="ar">⇢</span><span class="nd gw">handoff sem histórico</span></div></div>
+<div class="lane"><div class="ln">Suporte</div><div class="lf"><span class="nd">Assume o cliente</span><span class="ar">→</span><span class="nd end">Cliente operando</span></div></div>
+</div>
+
+<h3>2 · Problemas priorizados (GUT)</h3>
+<div class="table-scroll"><table class="compact">
+<tr><th>Problema</th><th class="c">G</th><th class="c">U</th><th class="c">T</th><th class="c">G×U×T</th><th class="c">Prioridade</th></tr>
+<tr><td>Lead time de implantação acima do prometido</td><td class="c">5</td><td class="c">4</td><td class="c">4</td><td class="c"><strong>80</strong></td><td class="c">1</td></tr>
+<tr><td>Retrabalho de parametrização fiscal</td><td class="c">4</td><td class="c">4</td><td class="c">3</td><td class="c">48</td><td class="c">2</td></tr>
+<tr><td>Chamados de suporte nos primeiros 30 dias</td><td class="c">3</td><td class="c">3</td><td class="c">4</td><td class="c">36</td><td class="c">3</td></tr>
+</table></div>
+
+<h3>3 · Causa raiz (Ishikawa + 5 Porquês)</h3>
+<div class="cards c4">
+<div class="card"><span class="tag">Método</span><p>Não há checklist padrão de dados de entrada.</p></div>
+<div class="card"><span class="tag">Mão de obra</span><p>O implantador acumula vários projetos ao mesmo tempo.</p></div>
+<div class="card"><span class="tag">Medição</span><p>Ninguém mede o tempo de cada etapa.</p></div>
+<div class="card"><span class="tag">Materiais</span><p>O cliente entrega planilhas fora do padrão.</p></div>
+</div>
+<div class="formula">Atraso → espera por dados do cliente → cliente não sabe o que enviar → não recebeu checklist no fechamento → <strong>o handoff Comercial → Implantação não tem padrão</strong> (causa raiz)</div>
+
+<h3>4 · TO-BE, plano e medição</h3>
+<div class="cards c2">
+<div class="card"><h4>TO-BE</h4><ul><li><strong>Ficha de passagem</strong> no ERP/CRM, com escopo, módulos e prazos.</li><li>Checklist de dados enviado no dia da assinatura.</li><li>Kick-off em até 3 dias úteis.</li><li>Marco de "aceite de virada", com transferência registrada para o Suporte.</li></ul></div>
+<div class="card"><h4>5W2H (linha principal)</h4><ul><li><strong>What:</strong> implantar a ficha de passagem padrão.</li><li><strong>Why:</strong> eliminar a espera por dados (causa raiz).</li><li><strong>Who:</strong> Gestor de Operações + Diretor Comercial.</li><li><strong>Where:</strong> fluxo Comercial → Implantação.</li><li><strong>When:</strong> piloto em 30 dias com 5 clientes.</li><li><strong>How:</strong> modelo no sistema + treinamento do time comercial.</li><li><strong>How much:</strong> horas internas, sem custo de licença.</li></ul></div>
+<div class="card"><h4>Risco (FMEA)</h4><p>Risco: o time comercial não preencher a ficha. Probabilidade alta, impacto alto, detecção média.</p><p>Ação: a Implantação só agenda o kick-off com a ficha completa. É um <strong>controle embutido no processo</strong>.</p></div>
+<div class="card"><h4>KPIs e padronização</h4><ul><li>Lead time de implantação (dias).</li><li>% de implantações no prazo.</li><li>Chamados nos primeiros 30 dias por cliente.</li><li>Retrabalhos de parametrização.</li></ul><p>Meta exemplo: lead time −30% em 6 meses. Padronização: POP de implantação, dono do processo definido e revisão mensal (PDCA).</p></div>
+</div>
+</section>
+
+<!-- ============ BOLOS ============ -->
+<section id="bolos">
+<h2>Exercício central: Fábrica de Bolos da Vovó GV</h2>
+<p>Estudo de caso do Prof. Steiner, conduzido como <strong>simulação</strong> em sala de aula invertida. O professor interpreta o CEO <strong>Sr. Bernardo Apetite</strong> ("não é uma pessoa fácil") e os grupos competem para conquistar o projeto.</p>
+
+<div class="cards c3">
+<div class="card"><span class="tag">A empresa</span><h4>Rede familiar</h4><p>Fundada em 2010 a partir da receita de bolo de morango da avó. Fatura mais de $500 milhões e tem <strong>300+ lojas</strong>: 50 próprias, todas no RJ, e 250 franqueadas.</p></div>
+<div class="card"><span class="tag">Operação</span><h4>Lojas e insumos</h4><p>Lojas de no mínimo 90 m², 30 m² deles para atendimento e delivery. Franqueados compram de fornecedores locais <strong>homologados</strong>; lojas próprias pedem à matriz, com estoque central em São Cristóvão. São 5 linhas de produto e mais de 100 sabores.</p></div>
+<div class="card"><span class="tag">O problema</span><h4>Profissionalizar</h4><p>Na convenção, os franqueados reclamaram dos processos. A resposta foi criar um <strong>manual de processos</strong> e adotar o ERP <strong>BOLOSYSTEM</strong>, no qual todas as transações devem ser registradas.</p></div>
+</div>
+
+<h3>Entregas pedidas</h3>
+<div class="stepper">
+<div class="step"><div class="num">1</div><div class="body"><h4>Carta de apresentação (~30 linhas)</h4><p>Convencer o CEO da importância da revisão de processos, a partir do diagnóstico.</p></div></div>
+<div class="step"><div class="num">2</div><div class="body"><h4>Mapa da Cadeia de Valor</h4><p>Cadeia de valor da franqueadora e as relações entre processos e funções.</p></div></div>
+<div class="step"><div class="num">3</div><div class="body"><h4>Modelagem BPMN (ou fluxograma ANSI)</h4><p>Processos-chave com foco nos <strong>handoffs entre Pedido, Produção e Preparação/embalagem para entrega</strong>, considerando a integração com o BOLOSYSTEM.</p></div></div>
+</div>
+
+<div class="key">
+<span class="lbl">◆ Conceito-chave · lição do exercício</span>
+<p>O problema não era o produto: o bolo é o "tesouro" da rede. O desafio era <strong>padronizar em 300 lojas um negócio nascido na cozinha da família, sem depender do dono</strong>. Um processo bem desenhado traz o controle embutido no fluxo ("nenhum bolo produzido sem venda registrada no sistema"), em vez de depender de mais auditorias.</p>
+</div>
+
+<h3>Entrega do grupo: carta ao CEO</h3>
+<div class="note"><span class="lbl">Trabalho do grupo BPMN Solutions · não é gabarito oficial</span>
+<p>Diagnóstico em três pontos:</p>
+<ul>
+<li><strong>Visibilidade:</strong> vendas fora do BOLOSYSTEM são royalty que não chega e decisão tomada no escuro.</li>
+<li><strong>Insumo:</strong> a maior queixa dos franqueados pode virar negócio e controle, porque quem compra a pré-mistura da rede revela quanto produz.</li>
+<li><strong>Papéis:</strong> os casos difíceis sobem até o CEO, e a homologação de fornecedores e o próprio sistema não têm dono claro.</li>
+</ul>
+<p><strong>Proposta:</strong> começar pelo processo central, do pedido ao bolo embalado, formalizando a regra de ouro do CEO: <strong>o bolo só vai ao forno após o pagamento registrado e a ordem de produção</strong>.</p>
+<p><strong>Saídas:</strong> manual de processos em linguagem de loja, indicadores acompanhados pelo sistema, responsáveis por etapa e base de dados para decidir a fábrica de pré-mistura. O piloto seria em uma loja própria e uma franqueada de rua.</p>
+</div>
+
+<h3>Entrega do grupo: cadeia de valor</h3>
+<div class="chain">
+<div class="col"><span class="h">Fornecedores</span><ul><li>Matéria-prima (farinha, ovos, fermento, leite)</li><li>Embalagens</li><li>Equipamentos (fornos)</li></ul></div>
+<div class="col"><span class="h">Insumos</span><ul><li>Matéria-prima homologada</li><li>Embalagens</li><li>Equipamentos</li><li>Mão de obra</li><li>Receitas e novos sabores</li></ul></div>
+<div class="col"><span class="h">Processos</span><div class="proc">
+<div class="row pri"><b>Primários · o que o cliente percebe</b>Atender pedido, produzir e embalar → transferir padrão ao franqueado → dar suporte ao franqueado → vender e implantar novas franquias</div>
+<div class="row apo"><b>Apoio · viabilizam os primários</b>P&amp;D de receitas · homologar fornecedores e compras · comprar e distribuir insumos · gerir BOLOSYSTEM, marketing e finanças · gerir pontos comerciais e pessoas</div>
+<div class="row ctl"><b>Controle · planejam, medem, corrigem</b>Monitorar desempenho · auditar lojas · gerir contratos e regras de franquia · conformidade sanitária · estratégia e sucessão</div>
+</div></div>
+<div class="col"><span class="h">Outputs</span><ul><li>Bolos (5 linhas, +100 opções)</li><li>Uso da marca e know-how</li><li>Fichas técnicas e manual</li><li>Suporte operacional</li><li>Insumos distribuídos</li><li>Campanhas</li></ul></div>
+<div class="col"><span class="h">Mercado receptor</span><ul><li>Franqueados (~90 proprietários de 250 lojas)</li><li>Lojas próprias (50, RJ)</li></ul></div>
+<div class="col"><span class="h">Mercado consumidor</span><ul><li>Famílias (festas e aniversários)</li><li>Escritórios (pedidos à tarde)</li><li>Público de "loja de bairro"</li></ul></div>
+</div>
+
+<h3>Entrega do grupo: BPMN do pedido à entrega</h3>
+<p>O modelo foi feito no HEFLO, com os pools <strong>Cliente</strong>, <strong>BOLOSYSTEM</strong> e <strong>Loja da rede</strong>. A Loja tem três raias:</p>
+<div class="lanes">
+<div class="lane"><div class="ln">Atendimento</div><div class="lf"><span class="nd ev">✉ Pedido recebido</span><span class="ar">→</span><span class="nd">Receber pagamento</span><span class="ar">→</span><span class="nd gw">◇X Pagamento confirmado?</span><span class="ar">não →</span><span class="nd end">Pedido não concluído</span><span class="ar">sim →</span><span class="nd">Registrar pagamento no BOLOSYSTEM</span><span class="ar">→</span><span class="nd gw">◇X Há bolo pronto?</span><span class="ar">não →</span><span class="nd">Gerar ordem de produção</span></div></div>
+<div class="lane"><div class="ln">Produção (cozinha)</div><div class="lf"><span class="nd">Consultar ficha técnica</span><span class="ar">→</span><span class="nd">Separar ingredientes</span><span class="ar">→</span><span class="nd">Preparar massa</span><span class="ar">→</span><span class="nd">Assar bolo</span><span class="ar">→</span><span class="nd ev">◷ Tempo de descanso cumprido</span></div></div>
+<div class="lane"><div class="ln">Embalagem e entrega</div><div class="lf"><span class="nd gw">◇X junção</span><span class="ar">→</span><span class="nd">Embalar para viagem</span><span class="ar">→</span><span class="nd gw">◇X Forma de retirada?</span><span class="ar">entrega →</span><span class="nd">Despachar</span><span class="ar">→</span><span class="nd end">Bolo despachado</span><span class="ar">encomenda →</span><span class="nd ev">✉ Cliente chegou</span><span class="ar">→</span><span class="nd">Entregar no balcão</span><span class="ar">→</span><span class="nd end">Bolo retirado</span></div></div>
+</div>
+<div class="exam">
+<span class="lbl">Cai na prova · ler um BPMN</span>
+<ul>
+<li><strong>Pool x raia:</strong> o pool é o participante; a raia é o executor dentro dele.</li>
+<li><strong>Gateways:</strong> exclusivo (X) segue um só caminho; paralelo (+) segue todos ao mesmo tempo.</li>
+<li><strong>Eventos:</strong> de início, intermediário (tempo, mensagem) e de fim.</li>
+<li><strong>Fluxos:</strong> o de sequência é uma linha cheia, dentro do pool; o de mensagem é tracejado, entre pools.</li>
+</ul>
+<p>Os handoffs aparecem onde o fluxo <strong>cruza raias</strong>.</p>
+</div>
+</section>
+
+<!-- ============ CADEIA ============ -->
+<section id="cadeia">
+<h2>Exercício: Cadeia de Valor e Tipologia de Processos</h2>
+<p>Entrevista em grupo (50 min). O template do professor tem seis colunas: <strong>Principais Fornecedores → Principais Insumos → Processos (Primários · Apoio · Controle) → Principais Produtos/Outputs → Mercado Receptor → Mercado Consumidor</strong>. Abaixo, o exemplo preenchido pelo professor:</p>
+<div class="chain">
+<div class="col"><span class="h">Fornecedores</span><ul><li>Cooperativas de reciclagem e catadores</li><li>Demolidoras e empresas de reforma</li><li>Ferragens, tintas e vernizes ecológicos</li><li>Transportadoras</li><li>Equipamentos industriais</li></ul></div>
+<div class="col"><span class="h">Insumos</span><ul><li>Madeira reciclada (paletes, móveis usados, sobras de obra)</li><li>Ferragens</li><li>Tintas à base d'água</li><li>Cola ecológica</li><li>Embalagens sustentáveis</li><li>Mão de obra, máquinas</li></ul></div>
+<div class="col"><span class="h">Processos · Fábrica de Madeira Reciclada</span><div class="proc">
+<div class="row pri"><b>Primários</b>Captação/Compras · Logística operacional · Engenharia de produto/Design · Produção · Expedição e entrega · Vendas/Comercial</div>
+<div class="row apo"><b>Apoio</b>Compras e suprimentos · Manutenção · RH · Marketing e comunicação · P&amp;D · Adm/Financeiro · SAC</div>
+<div class="row ctl"><b>Controle</b>SGI/ESG · Auditoria · Licenças · Compliance</div>
+</div></div>
+<div class="col"><span class="h">Outputs</span><ul><li>Móveis de madeira reciclada</li><li>Decoração sustentável</li><li>Projetos sob medida</li></ul></div>
+<div class="col"><span class="h">Mercado receptor</span><ul><li>Lojas de móveis e decoração</li><li>Arquitetos e designers</li><li>Lojas colaborativas e feiras</li></ul></div>
+<div class="col"><span class="h">Mercado consumidor</span><ul><li>Consumidores conscientes</li><li>Jovens e famílias (estilo rústico)</li><li>Empresas com foco ESG</li><li>Hotéis e restaurantes eco-friendly</li></ul></div>
+</div>
+<div class="key">
+<span class="lbl">◆ Conceito-chave</span>
+<p><strong>Mercado receptor x consumidor:</strong> o receptor recebe o output para revender ou especificar; é o canal (lojista, franqueado, arquiteto). O consumidor é quem usa o produto final.</p>
+</div>
+
+<h3>Perfil do Negócio: as 10 perguntas</h3>
+<p>Vêm do papel executivo segundo Rummler &amp; Brache, <em>Improving Performance</em>.</p>
+<ol class="plain">
+<li>Quais valores nortearão nosso negócio?</li>
+<li>Qual é o nosso propósito?</li>
+<li>Quais considerações sobre o ambiente externo suportarão nossa estratégia?</li>
+<li>O que oferecer ao mercado?</li>
+<li>Quais os critérios de avaliação de oportunidades?</li>
+<li>Quais mercados servir?</li>
+<li>Como capturar novas oportunidades?</li>
+<li>Quais fatores são importantes para os clientes na decisão de compra?</li>
+<li>Quais fatores representarão minha vantagem competitiva?</li>
+<li><strong>Quais são os macroprocessos da minha empresa e como eles se relacionam na transformação do meu produto?</strong></li>
+</ol>
+</section>
+
+<!-- ============ DINAMICAS ============ -->
+<section id="dinamicas">
+<h2>Outras dinâmicas e casos de aula</h2>
+<div class="cards c2">
+<div class="card"><span class="tag">Para pensar</span><h4>Aeroporto da "Grande Cidade"</h4><p>As malas levam em média <strong>25 min</strong> para chegar à esteira após o desembarque. Como reduzir a espera?</p><p><span class="compl">Complemento</span>Caso clássico de gestão de filas: às vezes o melhor redesenho atua na <strong>percepção do cliente</strong>, por exemplo alongando o trajeto até a esteira, e não só no processo interno.</p></div>
+<div class="card"><span class="tag">Debate · 15 min</span><h4>A próxima onda</h4><p>Qual a próxima onda e qual a interface DE processos com ela? As ondas de Alvin Toffler: 1ª agrícola, 2ª industrial, 3ª tecnologia e conhecimento, 4ª ainda em aberto.</p><p>Megatendências citadas: IA, automação, economia da experiência, ESG, trabalho assíncrono, empresas clientocêntricas.</p></div>
+<div class="card"><span class="tag">Reflexão</span><h4>Problemas do dia a dia</h4><p>Descreva os problemas que incomodam e classifique a frequência (alta, média ou baixa). Pense no impacto técnico, comercial e financeiro: "pequenos" problemas, grandes dores de cabeça. Você consegue mensurá-los?</p></div>
+<div class="card"><span class="tag">Exercício · 20 min</span><h4>Central de Cursos aos Estudantes</h4><p>Modelagem do processo de atendimento ao estudante.</p></div>
+<div class="card"><span class="tag">Prosumer</span><h4>Autosserviço</h4><p>Self check-out e Whole Foods: o cliente executa parte do processo. O termo vem de Toffler: produtor + consumidor.</p></div>
+<div class="card"><span class="tag">Filme</span><h4><em>Indústria Americana</em></h4><p>Documentário da Netflix (<em>American Factory</em>) sobre o choque entre culturas de processo e de trabalho.</p></div>
+</div>
+
+<h3>Exemplo PSP: blitz policial</h3>
+<div class="phases">
+<div class="phase"><span class="risk r-md">Plan</span><h4>Problema e causas</h4><p>As blitz eram mal realizadas, gerando insatisfação. Causas: falta de treinamento e de planejamento, e população desinformada. Meta: 100% dos agentes treinados.</p></div>
+<div class="phase"><span class="risk r-lo">Do</span><h4>Plano de ação</h4><p>Treinamento regular, checklists e protocolos, comunicação pública, cronograma com responsáveis e blitz piloto.</p></div>
+<div class="phase"><span class="risk r-mh">Check</span><h4>Verificar</h4><p>% de policiais treinados, % de blitz conforme o protocolo, redução de reclamações e pesquisa de percepção.</p></div>
+<div class="phase"><span class="risk r-hi">Act</span><h4>Ajustar</h4><p>Ajustar treinamentos, corrigir falhas e consolidar as boas práticas como padrão institucional.</p></div>
+</div>
+</section>
+
+<!-- ============ FUNDAMENTOS ============ -->
+<section id="fundamentos">
+<h2>Fundamentos</h2>
+<div class="key">
+<span class="lbl">◆ Conceito-chave · processo</span>
+<p>"Conjunto de atividades lógicas, relacionadas e sequenciais que, a partir de uma <strong>entrada</strong> de um fornecedor, <strong>agrega-lhe valor</strong> e produz uma <strong>saída</strong> para um cliente." (Rummler &amp; Brache, <em>Improving Performance</em>)</p>
+<p>Outras definições usadas em aula: "sequências de atividades que transformam insumos em produtos, sejam bens ou serviços" (Hammer &amp; Champy, <em>Reengineering the Corporation</em>). Pelo CBOK, processo é um conjunto de atividades executadas para alcançar uma ou mais metas, por <strong>pessoas e máquinas</strong>, que pode terminar ou <strong>transferir o controle</strong> a outro processo.</p>
+</div>
+<div class="pillars">
+<div class="pillar"><span class="n">Inputs</span><h4>Fornecedor</h4><p>Fornece a entrada: matéria-prima, ideias, dinheiro, energia, informação.</p></div>
+<div class="pillar"><span class="n">Processo</span><h4>Processador</h4><p>Executa o processo e transforma a entrada. Tem <strong>propósito</strong> e <strong>governança</strong>.</p></div>
+<div class="pillar"><span class="n">Outputs</span><h4>Cliente</h4><p>Recebe a saída, que é o <strong>valor</strong>. Exemplos do slide: doença → hospital → cura; vaca → fábrica → leite.</p></div>
+</div>
+<div class="key">
+<span class="lbl">◆ Conceito-chave · BPM</span>
+<p><strong>Business Process Management</strong> é uma abordagem estratégica e tática: uma metodologia para <strong>identificar, desenhar, executar, documentar, medir, monitorar e controlar</strong> processos de negócio, automatizados ou não, alinhados aos objetivos estratégicos (BPM CBOK v4, ABPMP).</p>
+</div>
+
+<h3>Por que o BPM agrega tanto: 7 razões</h3>
+<div class="table-scroll"><table class="compact">
+<tr><th>#</th><th>Razão</th><th>O que entrega</th></tr>
+<tr><td>1</td><td><strong>Visão sistêmica</strong></td><td>A empresa vista como processos interligados, sem <strong>silos</strong> departamentais</td></tr>
+<tr><td>2</td><td><strong>Eficiência operacional</strong></td><td>Identifica gargalos, retrabalho e desperdícios</td></tr>
+<tr><td>3</td><td><strong>Melhoria contínua</strong></td><td>Ciclos PDCA e Six Sigma tornam os processos gerenciáveis</td></tr>
+<tr><td>4</td><td><strong>Foco no cliente</strong></td><td>Satisfação, fidelização e vantagem competitiva</td></tr>
+<tr><td>5</td><td><strong>Agilidade e inovação</strong></td><td>Adaptação rápida, digitalização e automação</td></tr>
+<tr><td>6</td><td><strong>Governança e conformidade</strong></td><td>Padrões, responsabilidades e conformidade regulatória (ISO, LGPD)</td></tr>
+<tr><td>7</td><td><strong>Apoio à estratégia</strong></td><td>Alinha processos aos objetivos e mede a performance com KPIs</td></tr>
+</table></div>
+
+<h3>Linha do tempo da gestão</h3>
+<div class="levels">
+<div class="lvl"><span class="n">1516</span><span class="t">Empirismo e racionalismo: Bacon, Descartes</span></div>
+<div class="lvl"><span class="n">1760</span><span class="t">Divisão do trabalho: James Watt, Adam Smith</span><span class="g">força física</span></div>
+<div class="lvl"><span class="n">1890</span><span class="t">Administração Científica (Taylor, Ford), Teoria Clássica (Fayol), Burocracia (Weber)</span><span class="g">padronização</span></div>
+<div class="lvl"><span class="n">1930</span><span class="t">Relações Humanas (Mayo), Comportamental (Maslow, Herzberg), Sistemas, Toyotismo (Ohno, 1954)</span><span class="g">foco no humano</span></div>
+<div class="lvl"><span class="n">1959</span><span class="t">Schumpeter, Desenvolvimento Organizacional, Aprendizagem (Senge), Contingência, Toffler</span><span class="g">inovar</span></div>
+<div class="lvl"><span class="n">XXI</span><span class="t">Lean, Six Sigma, SGI, PMO, BPM, BSC, Ágil, OKR, CRM</span><span class="g">gerir conhecimento</span></div>
+</div>
+<p>A sequência das revoluções industriais:</p>
+<ul class="plain">
+<li><strong>1.0:</strong> vapor (tear mecânico, 1784).</li>
+<li><strong>2.0:</strong> energia elétrica e linha de montagem (1870).</li>
+<li><strong>3.0:</strong> eletrônica e TI (CLP Modicon 084, 1969).</li>
+<li><strong>4.0:</strong> sistemas ciberfísicos, em que a máquina fala com a máquina.</li>
+</ul>
+<p>Lema do professor: "Sem processos… <strong>nada será possível</strong>."</p>
+
+<h3>Trilogia-chave: Pessoas, Processos e Tecnologia</h3>
+<p>As três partes são <strong>interdependentes</strong>: a mudança em uma afeta as outras, e a soma gera sinergia. As pessoas precisam conhecer os processos para executá-los e melhorá-los, e escolher a tecnologia que os suporta. O slide acrescenta as culturas <strong>Digital</strong>, de <strong>Customer Success</strong> e de <strong>Inovação</strong>.</p>
+
+<h3>Modelos de maturidade de processos</h3>
+<p>Não há um modelo único. A base é o <strong>CMM/CMMI</strong> (Capability Maturity Model), criado originalmente para desenvolvimento de software.</p>
+<div class="levels">
+<div class="lvl"><span class="n">1</span><span class="t">Inicial: práticas caóticas, processos imprevisíveis e reativos</span><span class="g">caótico</span></div>
+<div class="lvl"><span class="n">2</span><span class="t">Gerenciado: práticas repetidas, processos planejados, medidos e controlados</span><span class="g">repetível</span></div>
+<div class="lvl"><span class="n">3</span><span class="t">Definido: práticas baseadas em competências, processos com padrões e métodos</span><span class="g">padrão</span></div>
+<div class="lvl"><span class="n">4</span><span class="t">Previsível: práticas mensuradas, controle estatístico</span><span class="g">quantitativo</span></div>
+<div class="lvl"><span class="n">5</span><span class="t">Otimizado: melhoria contínua pela compreensão das causas da variação</span><span class="g">contínuo</span></div>
+</div>
+<p>Outros modelos:</p>
+<ul class="plain">
+<li><strong>BPMM:</strong> processos de negócio. Do inicial ao modelado ponta a ponta, até o inovador.</li>
+<li><strong>PCMM:</strong> gestão de pessoas. Vai até a inovação contínua em talentos.</li>
+<li><strong>OTM:</strong> transformação organizacional.</li>
+<li><strong>COBIT:</strong> governança de TI, de 0 (inexistente) a 5 (otimizado).</li>
+</ul>
+<div class="exam"><span class="lbl">Cai na prova</span><p>Maturidade de processos é o grau de desenvolvimento e excelência dos processos. Quanto mais madura a organização, mais <strong>estruturados, previsíveis e eficientes</strong> são seus processos. O COBIT começa no nível <strong>0 (inexistente)</strong>; o CMMI começa no <strong>1 (inicial)</strong>.</p></div>
+</section>
+
+<!-- ============ SISTEMICA ============ -->
+<section id="sistemica">
+<h2>Visão Sistêmica</h2>
+<div class="key"><span class="lbl">◆ Conceito-chave</span><p><strong>Toda empresa é um sistema:</strong> um conjunto de elementos interdependentes que formam um todo organizado. Em grego, "sistema" significa combinar, ajustar, formar um conjunto. A <strong>visão sistêmica</strong> vai além da holística, que é entender o todo: inclui as <strong>interações permanentes, mutantes e evolutivas</strong> com o ambiente (Capra).</p></div>
+
+<h3>Hierarquia de processos</h3>
+<div class="levels">
+<div class="lvl"><span class="n">1</span><span class="t">Sistema: a Empresa XYZ (o todo, que coordena os macroprocessos)</span><span class="g">nível 1</span></div>
+<div class="lvl"><span class="n">2</span><span class="t">Funções: MKT, Finanças, Produção, RH</span><span class="g">nível 2</span></div>
+<div class="lvl"><span class="n">3</span><span class="t">Processos: Contas a Receber, Contas a Pagar, Tesouraria, Fiscal</span><span class="g">nível 3</span></div>
+<div class="lvl"><span class="n">4</span><span class="t">Atividades: Conciliação, Avaliação de fornecedores, Pagamentos</span><span class="g">nível 4</span></div>
+<div class="lvl"><span class="n">5</span><span class="t">Tarefas: Cadastrar fornecedor, Inputar nota no sistema</span><span class="g">nível 5</span></div>
+</div>
+<p>Na versão da apostila (CBOK), a hierarquia é: Macroprocesso → Processo → Subprocesso (entradas e saídas num único departamento) → Atividades → <strong>Procedimentos</strong> (tarefas com rotina e prazo) → Tarefas.</p>
+<div class="key"><span class="lbl">◆ Conceito-chave</span><p><strong>Cargo</strong> é a posição no organograma. <strong>Função</strong> é o conjunto de processos e entregas pelo qual uma pessoa ou área responde. <strong>Processo de trabalho</strong> é o conjunto de atividades e tarefas sob responsabilidade de um profissional.</p></div>
+
+<h3>Tipologia de processos</h3>
+<div class="cards c3">
+<div class="card"><span class="tag">Essenciais · finalísticos</span><h4>Primários</h4><p>São interfuncionais e ponta a ponta. <strong>Agregam valor diretamente para o cliente.</strong></p></div>
+<div class="card"><span class="tag">Suporte</span><h4>Apoio</h4><p>Suportam os primários e outros processos. Entregam valor a <strong>outros processos</strong>.</p></div>
+<div class="card"><span class="tag">Gestão</span><h4>Controle</h4><p><strong>Medem, monitoram e controlam</strong> o negócio. Asseguram que a operação siga objetivos e metas.</p></div>
+</div>
+<div class="exam"><span class="lbl">Cai na prova</span><p>Um dos princípios do CBOK v4 é que a organização deve <strong>segmentar processos primários, de apoio e de controle</strong>. É exatamente a estrutura do template de cadeia de valor usado em aula.</p></div>
+
+<h3>Handoffs e rupturas</h3>
+<div class="key"><span class="lbl">◆ Conceito-chave</span><p><strong>Handoff</strong> é a transferência de responsabilidade sobre uma tarefa, processo ou informação de uma pessoa ou área para outra. É onde os processos mais <strong>quebram</strong>.</p></div>
+<div class="cards c2">
+<div class="card"><h4>Causas comuns de rupturas</h4><ul><li>Falta ou erro de informação</li><li>Handoffs mal feitos (transferência incompleta)</li><li>Sistemas que não se integram</li><li>Mudança de prioridades sem comunicação</li><li>Falta de materiais ou insumos</li><li>Ninguém sabe "de quem é" o próximo passo</li><li>Barreiras entre departamentos</li></ul></div>
+<div class="card"><h4>Análises de processo devem contemplar</h4><ul><li>Objetivos não alcançados</li><li>Falhas nas interações com o mercado</li><li>Handoffs que criam desconexões entre funções</li><li>Gargalos</li><li>Medições de desempenho</li><li>Integração de sistemas</li></ul></div>
+</div>
+<p><strong>Cadeia expandida:</strong> fornecedor do fornecedor → fornecedor → empresa → cliente → cliente do cliente. Por ela circulam produto e R$, comunicação (MKT) e feedback (a voz do mercado), sob o macroambiente e a concorrência. "<strong>Valor e Tempo</strong> estão presentes em todas as etapas."</p>
+<p><strong>Lacuna entre discurso e prática:</strong> a adesão à estratégia cai da diretoria ao colaborador ao longo do tempo, por falta de relacionamento entre operação e estratégia, de comunicação e de sintonia.</p>
+</section>
+
+<!-- ============ DE x POR ============ -->
+<section id="de-por">
+<h2>Gestão DE x Gestão POR Processos</h2>
+<div class="versus">
+<div class="vs vs-a"><h4>Gestão DE processos</h4><p>É uma abordagem sistemática orientada ao <strong>mapeamento, redesenho e melhoria de UM processo</strong>.</p><p>Seus propósitos são entender, melhorar e padronizar o processo (As-is x To-be x Should-be x Must-be), aumentar eficiência e eficácia, e monitorar e controlar.</p><p><em>Ferramentas típicas: PDCA, Seis Sigma.</em></p></div>
+<div class="vs vs-b"><h4>Gestão POR processos</h4><p>É uma metodologia para <strong>gerenciar a organização inteira a partir dos seus processos</strong> de negócio.</p><p>Seus propósitos são melhorar a interface entre áreas, dar coordenação e <strong>prestação de contas</strong> por processo, e orientar a partir dos processos os sistemas, as normas, as competências e o <strong>orçamento</strong>.</p><p><em>Ferramentas típicas: Lean (Kanban, Jidoka, SMED, sistema puxado).</em></p></div>
+</div>
+<div class="table-scroll"><table class="compact">
+<tr><th></th><th>Gestão DE</th><th>Gestão POR</th></tr>
+<tr><td><strong>Foco</strong></td><td>Eficiência</td><td>Eficiência <strong>e</strong> eficácia</td></tr>
+<tr><td><strong>Ênfase</strong></td><td>Tarefa, procedimento, instrução de trabalho</td><td>O "todo"</td></tr>
+<tr><td><strong>Lógica</strong></td><td>"Os meios justificam os fins": os elementos facilitadores são o foco</td><td>"Os fins justificam os meios": o cliente é a figura decisiva</td></tr>
+<tr><td><strong>Cliente</strong></td><td>Menor relevância</td><td>Maior relevância</td></tr>
+<tr><td><strong>Exige</strong></td><td>Não</td><td>Visão ampla do cliente e do mercado, <strong>extinção de feudos</strong>, arquiteturas bem definidas</td></tr>
+<tr><td><strong>Nível</strong></td><td>Tático-operacional: melhoria da rotina</td><td>Estratégico: competitividade</td></tr>
+</table></div>
+<div class="exam"><span class="lbl">Cai na prova</span><p>A Gestão <strong>DE</strong> processos gerencia processos existentes: mapeados, monitorados e sob controle. A Gestão <strong>POR</strong> processos é a filosofia de gerir a organização inteira pelo inter-relacionamento das áreas, com foco no cliente. Empresas "departamentalizadas" dificilmente implantam a gestão POR por completo, porque ela exigiria equipes multifuncionais com um único gestor responsável pelo fluxo inteiro.</p></div>
+<h3>Ferramentas de gestão POR processos (Lean)</h3>
+<div class="layers"><div class="layer l3"><span class="ll">Lean</span><div class="chips"><span class="chip">SMED: troca rápida (set-up)</span><span class="chip">Suavização da demanda</span><span class="chip">Sistema puxado (JIT)</span><span class="chip">Manufatura celular</span><span class="chip">Jidoka: automação com toque humano</span><span class="chip">One piece flow</span><span class="chip">Kanban</span></div></div></div>
+
+<h3 id="papeis">Papéis no gerenciamento de processos</h3>
+<div class="deflist">
+<div class="defitem"><div class="t">Dono do processo (owner)</div><div class="d">Garante que o processo atenda às expectativas de desempenho (eficácia e eficiência). É responsável por projetá-lo, implementá-lo, monitorá-lo e controlá-lo.</div></div>
+<div class="defitem"><div class="t">Líder / Patrocinador (sponsor)</div><div class="d">É um executivo. Define a visão e a estratégia de BPM e alinha os objetivos de desempenho à estratégia. <strong>Não se envolve operacionalmente.</strong></div></div>
+<div class="defitem"><div class="t">Controlador (steward)</div><div class="d">Alinha os procedimentos operacionais aos requisitos corporativos e dá feedback ao dono do processo.</div></div>
+<div class="defitem"><div class="t">Analista de processos</div><div class="d">É o especialista ponta a ponta: diagnostica, analisa e prioriza as mudanças.</div></div>
+<div class="defitem"><div class="t">Regulador / Controller</div><div class="d">Garante a conformidade com melhores práticas, leis e normas, e faz auditorias.</div></div>
+</div>
+<p>Definir <strong>quem executa, quem é o dono e quem é o cliente</strong> de cada processo evita rupturas, "penumbras" e guerra fria de poder entre áreas, falhas de comunicação, insatisfação dos clientes e acidentes de trabalho.</p>
+</section>
+
+<!-- ============ CICLO ============ -->
+<section id="ciclo">
+<h2>Ciclo de Vida BPM (CBOK / ABPMP)</h2>
+<div class="pillars p5">
+<div class="pillar"><span class="n">01</span><h4>Alinhamento à estratégia e metas</h4><p>Avalia o valor do processo para a estratégia, decide o que muda e busca o compromisso das partes interessadas.</p></div>
+<div class="pillar"><span class="n">02</span><h4>Arquitetar mudanças</h4><p>AS-IS x TO-BE: modelagem, análise, desenho e medição. Prioriza processos e define os recursos.</p></div>
+<div class="pillar"><span class="n">03</span><h4>Desenvolver iniciativas</h4><p>Desenha o novo processo com simulação e <strong>pilotos</strong>, de forma técnica e humana.</p></div>
+<div class="pillar"><span class="n">04</span><h4>Implementar mudanças</h4><p>Com ou sem BPMS. Plano com equipe, cronograma, gestão da mudança, riscos e medição.</p></div>
+<div class="pillar"><span class="n">05</span><h4>Medir o sucesso</h4><p>Eficiência e eficácia, com a <strong>comparação</strong> AS-IS x TO-BE. Dimensões: tempo, custo, capacidade e qualidade.</p></div>
+</div>
+<p>Esse ciclo é sustentado por competências organizacionais: governança de processos, gestão de projetos, mudança e comunicação, gestão da performance, arquitetura, análise e design, qualidade, centros de excelência, gestão da mudança organizacional, de TI e do conhecimento.</p>
+<div class="exam"><span class="lbl">Cai na prova · contradição entre fontes</span><p>Os slides (figura da ABPMP) mostram <strong>5 fases</strong>, terminando em "Measure Success". A apostila descreve <strong>6 fases</strong>, porque acrescenta o <strong>Refinamento do processo</strong>. Siga os slides (5 fases) e mencione que o ciclo recomeça com a melhoria contínua.</p></div>
+<div class="note"><span class="lbl">Entregáveis da fase 3 (apostila)</span>
+<ul>
+<li>Modelagem em vários níveis</li>
+<li>Necessidades de dados e integrações</li>
+<li>Regras de negócio</li>
+<li><strong>Estratégia para eliminar handoffs</strong></li>
+<li>Métricas esperadas</li>
+<li>Comparação de cenários</li>
+<li>Simulação</li>
+<li>Estratégia de automação</li>
+<li>Plano de implantação</li>
+</ul>
+</div>
+<h3>Princípios de BPM (CBOK v4)</h3>
+<ul class="plain">
+<li>A mudança de processos é uma disciplina de gestão orientada ao negócio.</li>
+<li>Deve envolver as partes interessadas e seus requisitos.</li>
+<li>Deve ser abordada <strong>de fora para dentro (outside-in)</strong>, orientada ao cliente e ao resultado.</li>
+<li>Os processos devem ser geridos de forma <strong>sistêmica</strong>.</li>
+<li>Toda mudança deve estar alinhada à estratégia e ao plano operacional, com métricas.</li>
+<li>A organização deve segmentar processos primários, de apoio e de controle.</li>
+<li>As mudanças refletem em <strong>pessoas, sistemas e processos</strong>.</li>
+<li>A gestão é contínua, num modelo de <strong>ciclo de vida</strong>.</li>
+</ul>
+<h3>Recuperação de serviço (ACSI)</h3>
+<p>Retenção de clientes segundo o índice de satisfação do consumidor dos EUA:</p>
+<div class="bars">
+<div class="bar"><div class="bl">Problema resolvido eficazmente</div><div class="track"><span class="b-ok" style="width:92%">92%</span></div></div>
+<div class="bar"><div class="bl">Nenhum problema</div><div class="track"><span class="b-ok" style="width:84%">84%</span></div></div>
+<div class="bar"><div class="bl">Problema não resolvido</div><div class="track"><span class="b-fail" style="width:46%">46%</span></div></div>
+</div>
+<p>Resolver bem um problema fideliza mais do que não ter tido problema nenhum.</p>
+<h3>MEG (FNQ) e Ciclo PDCL</h3>
+<p>Na leitura do MEG, a <strong>liderança transformadora</strong>, a partir do <strong>pensamento sistêmico</strong>, implementa as estratégias pela <strong>orientação por processos</strong> e com adaptabilidade, gerando valor. A organização evolui por aprendizado e inovação. O <strong>PDCL</strong> é o ciclo Plan, Do, Check, <strong>Learn</strong>: definir processos e padrões → planejar, executar e verificar (comparar com o padrão) → analisar de forma integrada → aprender.</p>
+</section>
+
+<!-- ============ MODELAGEM ============ -->
+<section id="modelagem">
+<h2>Modelagem: AS-IS, TO-BE, Should Be, Must Be</h2>
+<div class="versus">
+<div class="vs vs-a"><h4>AS-IS</h4><p>É o processo <strong>como é executado hoje</strong>, em sequência lógica e cronológica. O mapeamento tem quatro macroatividades: análise documental, desenho, fatores de desempenho e constatações, riscos e impactos.</p></div>
+<div class="vs vs-b"><h4>TO-BE</h4><p>É o <strong>redesenho</strong>: como o processo deverá ser executado. Entrega mais valor ao cliente, reduz custo e tempo de ciclo (ao eliminar atividades improdutivas) e melhora a qualidade (ao reduzir a fragmentação).</p></div>
+</div>
+<div class="key"><span class="lbl">◆ Conceito-chave · As is x To be x Should be x Must be</span><p>A partir do processo atual, o caminho depende da <strong>amplitude da mudança</strong>:</p><ul><li><strong>Baixa → To Be:</strong> melhoria incremental.</li><li><strong>Alta → Should Be:</strong> redesenho ideal.</li></ul><p>Os dois levam ao <strong>Novo Processo</strong> e daí ao <strong>Must Be</strong>, o que obrigatoriamente precisa ser. É um ciclo contínuo guiado por <strong>Valor e Tempo</strong> (Progressiva Consultoria).</p></div>
+<p><strong>Onde buscar melhorias no AS-IS:</strong></p>
+<ul class="plain">
+<li>Atividades repetitivas</li>
+<li>Lead time elevado</li>
+<li>Atividades manuais</li>
+<li><strong>Excesso de aprovações</strong></li>
+<li>Responsáveis incorretos</li>
+<li>Interfaces com outros processos</li>
+</ul>
+<p>Depois disso, faça a análise SWOT do ambiente. As melhorias devem respeitar as normas e regulamentações. E lembre que todo modelo é uma <strong>representação parcial</strong> da realidade.</p>
+</section>
+
+<!-- ============ BPMN ============ -->
+<section id="bpmn">
+<h2>Notações de Representação e BPMN</h2>
+<div class="table-scroll"><table class="compact">
+<tr><th>Notação</th><th>Origem</th><th>Característica</th></tr>
+<tr><td><strong>BPMN</strong></td><td>OMG</td><td>Business Process Model and Notation. Serve para apresentar o modelo a públicos diferentes</td></tr>
+<tr><td><strong>Fluxograma</strong></td><td>ANSI (1970)</td><td>Símbolos simples: início/fim, atividade, decisão, conector e fluxo. Entendimento rápido</td></tr>
+<tr><td><strong>EPC</strong></td><td>ARIS</td><td>Fluxo evento → função → evento, com operadores lógicos E, OU e OU exclusivo ("regras")</td></tr>
+<tr><td><strong>UML</strong></td><td>OMG</td><td>Diagramas de estrutura e de comportamento para requisitos de sistemas de informação</td></tr>
+<tr><td><strong>IDEF</strong></td><td>FIPS (Força Aérea dos EUA)</td><td>Entradas, saídas, mecanismos, controles e níveis de detalhe</td></tr>
+<tr><td><strong>VSM</strong></td><td>Lean</td><td>Mostra a eficiência pelo uso de recursos e de tempo</td></tr>
+</table></div>
+<div class="exam"><span class="lbl">Cai na prova</span><p>Associe cada notação à sua origem: <strong>BPMN e UML → OMG</strong> · <strong>Fluxograma → ANSI</strong> · <strong>EPC → ARIS</strong> · <strong>IDEF → FIPS</strong> · <strong>VSM → Lean</strong>.</p></div>
+
+<h3>BPMN 2.0: símbolos essenciais</h3>
+<div class="cards c4">
+<div class="card"><span class="tag">Conectores</span><h4>Fluxos</h4><ul><li><strong>Sequência</strong> (seta cheia)</li><li><strong>Mensagem</strong> (tracejado, entre pools)</li><li>Associação (pontilhado)</li></ul></div>
+<div class="card"><span class="tag">Atividades</span><h4>Tarefas</h4><ul><li>Simples, de serviço e de usuário</li><li>Manual e de script</li><li>Envio ou recebimento de mensagem</li><li>Regra de negócio</li></ul></div>
+<div class="card"><span class="tag">Gateways</span><h4>Decisões</h4><ul><li><strong>Exclusivo (X):</strong> uma condição</li><li><strong>Paralelo (+):</strong> todos os caminhos</li><li><strong>Inclusivo (O):</strong> um ou mais caminhos</li><li>Complexo e baseado em eventos</li></ul></div>
+<div class="card"><span class="tag">Eventos</span><h4>Círculos</h4><ul><li><strong>Início:</strong> simples, mensagem, tempo, condicional, sinal</li><li><strong>Intermediário:</strong> escalação, link, tempo</li><li><strong>Fim</strong></li></ul></div>
+</div>
+<p>Softwares citados: MS Visio, ARIS, Cawemo, Draw.io, Modelio, Bizagi, <strong>HEFLO</strong> (usado pelo grupo), Lucidchart e SmartDraw. Também dá para modelar em PPT ou XLS.</p>
+
+<h3>Swimlane (raias de piscina)</h3>
+<div class="key"><span class="lbl">◆ Conceito-chave</span><p>As raias vêm de Rummler &amp; Brache. Não são uma notação, e sim uma construção usada em BPMN, EPC, UML e fluxogramas: cada linha representa um executor (área, papel, sistema ou organização externa), o que torna os <strong>handoffs</strong> visíveis.</p><p><strong>Vantagens:</strong> facilitam a colaboração, deixam os handoffs explícitos e mostram fluxos de material e de mensagens.</p><p><strong>Desvantagens:</strong> ficam complexas quando a responsabilidade é compartilhada e podem <strong>preservar a mentalidade de silo</strong>.</p></div>
+<div class="note"><span class="lbl">Regras para um bom fluxo (apostila)</span>
+<ul>
+<li>Use verbos no presente: recebe, registra, verifica.</li>
+<li>Coloque <strong>um verbo por retângulo</strong>.</li>
+<li>Não use executores genéricos como "Matriz" ou "Banco"; especifique a área ou o cargo.</li>
+<li>No símbolo de documento, escreva só o nome e as vias, nunca uma ação.</li>
+</ul>
+</div>
+
+<h3>Outras ferramentas de representação</h3>
+<div class="cards c2">
+<div class="card"><h4>Value Stream Map</h4><p>Mostra, ao longo das etapas da produção:</p><ul><li><strong>OCT:</strong> tempo de operação</li><li><strong>C/O:</strong> tempo de setup</li><li><strong>OEE:</strong> disponibilidade × produtividade × qualidade</li><li>Operadores e esperas</li></ul><p>O mapa compara o <strong>lead time total com o tempo que agrega valor</strong>. No exemplo de aula: LT = 129 h e VA = 35 h.</p></div>
+<div class="card"><h4>Service Blueprint</h4><p>As camadas, de cima para baixo:</p><ul><li>Evidência física</li><li>Ações do cliente</li><li><em>Linha de interação</em></li><li>Ações visíveis do funcionário (onstage)</li><li><em>Linha de visibilidade</em></li><li>Ações invisíveis (backstage)</li><li><em>Linha de interação interna</em></li><li>Processos de suporte</li></ul><p>O exemplo de aula foi um hotel.</p></div>
+<div class="card"><h4>Mapa de Experiência e Storyboard</h4><p>Representam a jornada do cliente por fases, com motivadores e pontos de contato (exemplo de aula: Comcast "Social Gamer"). O storyboard mostrou uma jornada hospitalar pediátrica em 9 passos.</p></div>
+<div class="card"><h4>Relationship Map (Mapa de Contexto)</h4><p>Mostra as funções da empresa e as relações cliente-fornecedor entre elas: fornecedores à esquerda, clientes à direita, governo e ambiente acima. Revela três tipos de <strong>ruptura</strong>:</p><ul><li>Relações que existem mas não agregam valor</li><li>Relações que não existem mas são necessárias</li><li>Relações que existem mas precisam de ajuste</li></ul></div>
+</div>
+</section>
+
+<!-- ============ MELHORIA ============ -->
+<section id="melhoria">
+<h2>Melhoria de Processos: MASP, PDCA e DMAIC</h2>
+<div class="key"><span class="lbl">◆ Conceito-chave</span><p>Quase todos os métodos de melhoria derivam do <strong>PDCA (ciclo de Deming)</strong>:</p><ul><li><strong>Plan:</strong> definir metas e métodos.</li><li><strong>Do:</strong> executar e medir.</li><li><strong>Check:</strong> verificar os resultados.</li><li><strong>Act:</strong> agir corretivamente ou padronizar.</li></ul><p>DMAIC, Kaizen, MASP e MAMP têm o PDCA como base.</p></div>
+<div class="phases">
+<div class="phase"><span class="risk r-md">Plan</span><h4>Planejar</h4><p>Localizar problemas e oportunidades, entender as causas, gerar propostas e definir metas e padrões.</p></div>
+<div class="phase"><span class="risk r-lo">Do</span><h4>Executar</h4><p>Estruturar o plano de ação (responsáveis, prazos, recursos) e implantar o <strong>piloto</strong>.</p></div>
+<div class="phase"><span class="risk r-mh">Check</span><h4>Checar</h4><p>Comparar os resultados com as metas e garantir a qualidade.</p></div>
+<div class="phase"><span class="risk r-hi">Act</span><h4>Agir</h4><p>Disseminar as melhores práticas em larga escala e agir preventivamente para o problema não voltar.</p></div>
+</div>
+
+<div class="table-scroll"><table class="compact">
+<tr><th>Aspecto</th><th>DMAIC (projetos)</th><th>PDCA (MASP e MAMP)</th></tr>
+<tr><td><strong>Significado</strong></td><td>Define, Measure, Analyze, Improve, Control</td><td>Plan, Do, Check, Act</td></tr>
+<tr><td><strong>Origem</strong></td><td>Seis Sigma</td><td>TQC, de W. Edwards Deming</td></tr>
+<tr><td><strong>Objetivo</strong></td><td>Reduzir <strong>variação e defeitos</strong></td><td>Melhoria contínua</td></tr>
+<tr><td><strong>Quando usar</strong></td><td>Problemas <strong>complexos</strong>, que pedem diagnóstico profundo e controle estatístico</td><td>Problemas <strong>rotineiros</strong> e melhoria contínua</td></tr>
+<tr><td><strong>Abordagem</strong></td><td>Dados e análise estatística; mais formal</td><td>Observação, experimentação e ajustes; mais simples e ágil</td></tr>
+<tr><td><strong>Ferramentas</strong></td><td>SIPOC, causa e efeito, capabilidade, gráficos de controle</td><td>5W2H, brainstorming, Pareto, checklist</td></tr>
+</table></div>
+<div class="versus">
+<div class="vs vs-a"><h4>PSP</h4><p><strong>Processo de Solução de Problemas.</strong> Serve para resolver <strong>um problema</strong> ou efeito indesejado de um processo.</p></div>
+<div class="vs vs-b"><h4>PMP</h4><p><strong>Processo de Melhoria de Processo.</strong> Serve para <strong>melhorar um processo existente</strong>, de forma contínua.</p></div>
+</div>
+<p>A apostila cita o <strong>MASP</strong> com 8 etapas e o <strong>MAMP</strong> (de Mauro Márcio F. de Mendonça) com 18 etapas, ambos construídos sobre o PDCA.</p>
+<div class="exam"><span class="lbl">Cai na prova</span><p>A análise de um processo <strong>começa pelo C (Check)</strong>: conhecer o processo, identificar e priorizar os problemas, identificar e priorizar as causas. A melhoria (soluções e plano de ação) corresponde ao <strong>A (Act)</strong>, que é a ação corretiva, e ao <strong>P (Plan)</strong> do novo processo. A sequência-mestra é <strong>Processo → Problema → Causa → Solução</strong>.</p></div>
+
+<h3>Ferramentas por etapa</h3>
+<div class="table-scroll"><table class="compact">
+<tr><th>Etapa</th><th>Ferramentas</th></tr>
+<tr><td><strong>Conhecer o processo</strong></td><td>5W1H, <strong>SIPOC</strong>, fluxograma, benchmarking, KPIs</td></tr>
+<tr><td><strong>Identificar problemas</strong></td><td>Indicadores, pesquisas, inspeções, entrevistas, brainstorming</td></tr>
+<tr><td><strong>Priorizar problemas</strong></td><td>Folha de verificação, <strong>Pareto</strong>, <strong>GUT</strong>, grupo nominal, BASICO</td></tr>
+<tr><td><strong>Identificar causas</strong></td><td><strong>5 Porquês</strong>, brainstorming, <strong>Ishikawa</strong></td></tr>
+<tr><td><strong>Priorizar causas</strong></td><td>Pareto, votação, grupo nominal</td></tr>
+<tr><td><strong>Identificar soluções</strong></td><td>Brainstorming, benchmarking</td></tr>
+<tr><td><strong>Priorizar soluções</strong></td><td><strong>BASICO</strong></td></tr>
+<tr><td><strong>Planejar</strong></td><td><strong>5W2H</strong></td></tr>
+<tr><td><strong>Problemas potenciais</strong></td><td>Brainstorming invertido, plano de contingência, <strong>FMEA</strong></td></tr>
+</table></div>
+<div class="key"><span class="lbl">◆ Conceito-chave · SIPOC</span><p>Dá uma visão de alto nível do processo, antes do fluxo detalhado:</p><ul><li><strong>S</strong>upplier: fornecedor</li><li><strong>I</strong>nput: entradas</li><li><strong>P</strong>rocess: atividades</li><li><strong>O</strong>utput: saídas</li><li><strong>C</strong>ustomer: clientes</li></ul></div>
+<div class="key"><span class="lbl">◆ Conceito-chave · 5W1H x 5W2H</span><p>O <strong>5W1H</strong> (What, Why, Who, When, Where, How) serve para <strong>levantar dados</strong> e mapear o processo. O <strong>5W2H</strong> acrescenta o <strong>How much</strong> e serve para montar o <strong>plano de ação</strong>.</p><p>Os slides usam o <strong>5W2H1S</strong>, que acrescenta o Status: a realizar, em andamento ou concluído.</p></div>
+
+<h3>Benchmarking</h3>
+<p>É um processo repetitivo e contínuo de incorporar as melhores práticas, de dentro ou de fora da empresa (FNQ). Ele se classifica de três formas:</p>
+<ul class="plain">
+<li><strong>Pelo objeto:</strong> de processos, de produtos ou de resultados.</li>
+<li><strong>Pelo estudo:</strong> colaborativo (exemplo: pesquisa salarial), corporativo ou interno.</li>
+<li><strong>Externo:</strong> competitivo (com concorrentes) ou genérico (com não concorrentes que têm boas práticas).</li>
+</ul>
+<p>O princípio é <strong>aprender, nunca copiar</strong>.</p>
+
+<h3>Teoria das Restrições (TOC)</h3>
+<p>A TOC se resume a uma palavra: <strong>FOCO</strong>, ou seja, "fazer o que deve ser feito e não fazer o que não deve ser feito". Em sistemas com muitas interdependências, pouquíssimas restrições determinam o desempenho. Nas não restrições, "mais é melhor" só vale até um limiar: o ótimo local não é o ótimo global. Outros conceitos:</p>
+<ul class="plain">
+<li>Tambor-pulmão-corda</li>
+<li>5 passos de focalização</li>
+<li>Em projetos, a restrição é a corrente crítica</li>
+<li>Referência: <em>A Meta</em> (Goldratt e Cox, 1984)</li>
+</ul>
+</section>
+
+<!-- ============ FERRAMENTAS ============ -->
+<section id="ferramentas">
+<h2>Ferramentas de Análise e Priorização</h2>
+<h3>Geração de ideias</h3>
+<div class="cards c3">
+<div class="card"><h4>Brainstorming</h4><p>Pode ser <strong>estruturado</strong> (cada um fala na sua vez e pode "passar") ou <strong>não estruturado</strong> (espontâneo, com risco de dominação por alguns).</p><p>Regras: não criticar, não julgar e não elogiar; registrar de forma visível e fiel; todos com igual peso. Grupo de <strong>5 a 12</strong> pessoas, por <strong>5 a 15 min</strong>.</p></div>
+<div class="card"><h4>Brainwriting</h4><p>As ideias são escritas. Isso evita intimidar os tímidos e a dominação pelos extrovertidos.</p><p>No <strong>6-3-5</strong>, são 6 pessoas, 3 ideias cada, 5 minutos por rodada. Há também o <em>Brainwriting Pool</em>, com as ideias numa pilha central.</p></div>
+<div class="card"><h4>Brainstorming invertido</h4><p>Gera ideias contrárias ao tema. Serve para identificar <strong>problemas potenciais</strong> antes da implantação e alimentar o plano de contingência.</p></div>
+</div>
+<h3>Ferramentas estatísticas</h3>
+<div class="cards c4">
+<div class="card"><h4>Histograma</h4><p>Mostra a distribuição da variação. Formas: normal, assimétrica, bimodal, platô, pente, truncada e pico lateral.</p></div>
+<div class="card"><h4>Dispersão</h4><p>Verifica a <strong>correlação</strong> entre pares de dados: positiva, negativa ou nenhuma. Exemplo de aula: propaganda x vendas.</p></div>
+<div class="card"><h4>Gráfico de controle</h4><p>Verifica se o processo está dentro dos <strong>limites estatísticos</strong> de controle.</p></div>
+<div class="card"><h4>Pareto</h4><p>Regra <strong>80/20</strong>: poucas causas concentram a maioria dos problemas. É quantitativo.</p></div>
+</div>
+
+<h3>Diagrama de Causa e Efeito (Ishikawa)</h3>
+<p>Também chamado de espinha de peixe. O efeito fica na cabeça, as causas principais nas espinhas e as causas menores nas estrias. A ferramenta faz o analista olhar para as <strong>causas</strong>, não para os sintomas.</p>
+<div class="layers"><div class="layer l1"><span class="ll">6M (slide)</span><div class="chips"><span class="chip">Mão de obra</span><span class="chip">Materiais</span><span class="chip">Meio ambiente</span><span class="chip">Métodos</span><span class="chip">Máquinas</span><span class="chip">Medições</span></div></div></div>
+<div class="exam"><span class="lbl">Cai na prova · contradição entre fontes</span><p>O <strong>slide</strong> usa 6M: Mão de obra, Materiais, Meio ambiente, Métodos, Máquinas e <strong>Medições</strong>. A <strong>apostila</strong> usa 7M: Material, <strong>Money</strong>, Method, Machine, <strong>Management</strong>, Man e Meio ambiente, sem "Medição". Siga o slide. As famílias são sugestões, e você pode criar outras.</p></div>
+<div class="key"><span class="lbl">◆ Conceito-chave · 5 Porquês</span><p>Pergunte "por quê?" sucessivamente até chegar à <strong>causa raiz</strong>. Exemplo da apostila: fila longa → poucos caixas → houve demissão sem reposição → política de contenção de despesas.</p></div>
+
+<h3>Matriz GUT</h3>
+<div class="letters l3">
+<div class="letter"><div class="L">G</div><div class="w">Gravidade</div><div class="x">Impacto se o problema não for resolvido</div></div>
+<div class="letter"><div class="L">U</div><div class="w">Urgência</div><div class="x">Tempo disponível antes de o problema se agravar</div></div>
+<div class="letter"><div class="L">T</div><div class="w">Tendência</div><div class="x">Potencial de piorar com o tempo</div></div>
+</div>
+<div class="formula">Prioridade = G × U × T   (notas de 5 a 1, podem repetir; máximo 125)
+Desempate: G → U → T → consenso do grupo</div>
+<p><strong>Derivação dos slides, GUTFI:</strong> acrescenta <strong>F</strong>requência e <strong>I</strong>mpacto estratégico ou financeiro. A prioridade passa a ser o produto das cinco notas (máximo 3.125). Exemplo de aula, com os problemas de um evento:</p>
+<div class="table-scroll"><table class="compact">
+<tr><th>Problema</th><th class="c">G</th><th class="c">U</th><th class="c">T</th><th class="c">F</th><th class="c">I</th><th class="c">Total</th><th class="c">Prior.</th></tr>
+<tr><td>Atraso na montagem dos palcos</td><td class="c">5</td><td class="c">5</td><td class="c">5</td><td class="c">5</td><td class="c">5</td><td class="c"><strong>3.125</strong></td><td class="c">1</td></tr>
+<tr><td>Falha no sistema de credenciamento</td><td class="c">5</td><td class="c">5</td><td class="c">4</td><td class="c">4</td><td class="c">5</td><td class="c">2.000</td><td class="c">2</td></tr>
+<tr><td>Abastecimento de alimentos e bebidas</td><td class="c">4</td><td class="c">4</td><td class="c">4</td><td class="c">5</td><td class="c">4</td><td class="c">1.280</td><td class="c">3</td></tr>
+<tr><td>Falta de segurança em áreas de circulação</td><td class="c">5</td><td class="c">3</td><td class="c">3</td><td class="c">4</td><td class="c">5</td><td class="c">900</td><td class="c">4</td></tr>
+<tr><td>Insuficiência de transporte público</td><td class="c">4</td><td class="c">5</td><td class="c">3</td><td class="c">3</td><td class="c">4</td><td class="c">720</td><td class="c">5</td></tr>
+</table></div>
+<div class="exam"><span class="lbl">Cai na prova</span><p>No slide, a coluna de prioridade segue a numeração das linhas: segurança aparece como 5ª e transporte como 4ª. Mas pelos totais, <strong>segurança (900) vem antes de transporte (720)</strong>. Confie no cálculo, como na tabela acima.</p><p>Lembre também que a apostila diz que a <strong>GUT serve só para priorizar problemas</strong>. Para priorizar soluções, use a <strong>BASICO</strong>.</p></div>
+
+<h3>Matriz BASICO</h3>
+<div class="letters l6">
+<div class="letter"><div class="L">B</div><div class="w">Benefícios</div><div class="x">Para a empresa</div></div>
+<div class="letter"><div class="L">A</div><div class="w">Abrangência</div><div class="x">Áreas e pessoas envolvidas</div></div>
+<div class="letter"><div class="L">S</div><div class="w">Satisfação</div><div class="x">Do cliente interno</div></div>
+<div class="letter"><div class="L">I</div><div class="w">Investimento</div><div class="x">Nota <strong>inversa</strong></div></div>
+<div class="letter"><div class="L">C</div><div class="w">Cliente</div><div class="x">Externo satisfeito</div></div>
+<div class="letter"><div class="L">O</div><div class="w">Operacionalidade</div><div class="x">Facilidade de implantar</div></div>
+</div>
+<div class="key"><span class="lbl">◆ Conceito-chave</span><p>A BASICO prioriza <strong>soluções</strong>, e também pode priorizar problemas ou processos. As notas vão de 5 a 1 e a prioridade é a <strong>soma</strong>. No Investimento, quanto maior o investimento, menor a nota. O desempate segue a sigla <strong>CIBOSA</strong>: Cliente externo primeiro, depois Investimento, e assim por diante.</p></div>
+</section>
+
+<!-- ============ RISCOS ============ -->
+<section id="riscos">
+<h2>Plano de Ação, FMEA e Documentação</h2>
+<h3>Plano de ação 5W2H1S</h3>
+<div class="table-scroll"><table class="compact">
+<tr><th>Ação (What)</th><th>Resp. (Who)</th><th>When</th><th>Where</th><th>How much</th><th>Why</th><th>How</th><th>Status</th></tr>
+<tr><td>Verbo no infinitivo</td><td>Nome, ramal, área, e-mail</td><td>Data de início e de fim</td><td>Onde a ação ocorre</td><td>Valores ou ordem de grandeza</td><td>Motivação</td><td>Verbo no gerúndio</td><td>A realizar, em andamento ou concluído</td></tr>
+</table></div>
+<p>Use datas reais. A apostila veta expressões vagas como "imediatamente" ou "em curto prazo", que não geram comprometimento.</p>
+
+<h3>FMEA (Failure Mode and Effects Analysis)</h3>
+<div class="key"><span class="lbl">◆ Conceito-chave</span><p>"Risco é o efeito da incerteza nos objetivos" (<strong>ISO 31000:2009</strong>). O FMEA pontua cada risco em três dimensões:</p>
+<ul>
+<li><strong>Probabilidade de ocorrência:</strong> quanto maior, maior o risco.</li>
+<li><strong>Impacto ou severidade:</strong> quanto maior, maior o risco.</li>
+<li><strong>Detectabilidade:</strong> quanto <strong>maior</strong>, <strong>menor</strong> o risco.</li>
+</ul>
+<p>O risco total é calculado <strong>antes</strong> da ação; depois se define a ação e o risco é recalculado. A escala do slide vai de 1 (muito baixo) a 5 (muito alto).</p></div>
+<div class="table-scroll"><table class="compact">
+<tr><th>Problema / Risco</th><th class="c">Prob.</th><th class="c">Impacto</th><th class="c">Detect.</th><th class="c">Total antes</th><th>Ação tomada</th><th class="c">Total depois</th></tr>
+<tr><td><em>(modelo do slide)</em></td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td class="c">·</td><td>·</td><td class="c">·</td></tr>
+</table></div>
+<p>O slide ilustra com a Apollo 13: "Houston, we have a problem".</p>
+<div class="note"><span class="lbl">Plano de contingência · Análise de Problemas Potenciais (Kepner &amp; Tregoe)</span>Para cada problema potencial, registre a probabilidade, a gravidade, as causas prováveis, as <strong>ações preventivas</strong> e as <strong>ações contingenciais</strong>.</div>
+
+<h3>Auditoria: ação corretiva e controle</h3>
+<div class="stepper">
+<div class="step"><div class="num">1</div><div class="body"><h4>Identificar a não conformidade</h4><p>Auditor e auditado chegam a acordo sobre a necessidade de uma ação corretiva.</p></div></div>
+<div class="step"><div class="num">2</div><div class="body"><h4>O auditado propõe a ação</h4><p>As partes acordam as datas.</p></div></div>
+<div class="step"><div class="num">3</div><div class="body"><h4>O auditado executa e informa</h4><p>Depois, o próprio auditado verifica a eficácia da ação.</p></div></div>
+<div class="step"><div class="num">4</div><div class="body"><h4>Auditoria de acompanhamento</h4><p>Se a ação foi eficaz, o item é fechado. Se não, o ciclo recomeça.</p></div></div>
+</div>
+
+<h3>Documentação: POP, IS e IN</h3>
+<p>A <strong>normalização</strong> é a informação documentada que padroniza os procedimentos e garante a estabilidade do processo. Os documentos usuais são o POP (Procedimento Operacional Padronizado), a IS (Instrução de Serviço) e a IN (Instrução Normativa).</p>
+<p>Passos para elaborar um POP:</p>
+<ol class="plain">
+<li>Definir a codificação do documento.</li>
+<li>Definir o campo de aplicação.</li>
+<li>Mapear o processo.</li>
+<li>Analisar a documentação interna e externa, inclusive as leis.</li>
+<li>Elaborar o fluxograma.</li>
+<li>Redigir com clareza: quem faz, onde, como e quando.</li>
+<li>Anexar documentos e formulários.</li>
+<li>Validar com os envolvidos.</li>
+<li>Definir quem responde por alterações e aprovações.</li>
+<li>Aprovar, implantar e avaliar.</li>
+</ol>
+</section>
+
+<!-- ============ INDICADORES ============ -->
+<section id="indicadores">
+<h2>Indicadores de Desempenho (KPIs)</h2>
+<div class="key"><span class="lbl">◆ Conceito-chave</span><p><strong>Indicador</strong> (FNQ) é uma informação quantitativa ou qualitativa que expressa o desempenho de um processo em <strong>eficiência, eficácia ou satisfação</strong>, e permite acompanhar sua evolução e compará-lo. "Só se melhora o que se pode medir" (Lord Kelvin).</p><p>Uma medida isolada é só uma <strong>métrica</strong>: "5 mil toneladas de aço". Ela vira indicador num contexto de avaliação: "5 mil t por mês, ao preço X, confrontadas com a estratégia de preço por tonelada".</p></div>
+<div class="deflist">
+<div class="defitem"><div class="t">Indicador</div><div class="d">Relação entre duas ou mais medições.</div></div>
+<div class="defitem"><div class="t">Medida de desempenho</div><div class="d">Medição isolada, como o número de defeitos.</div></div>
+<div class="defitem"><div class="t">Índice</div><div class="d">O resultado numérico do indicador.</div></div>
+<div class="defitem"><div class="t">Padrão</div><div class="d">O valor de referência. <strong>Problema é a diferença entre o índice e o padrão.</strong></div></div>
+</div>
+<div class="table-scroll"><table class="compact">
+<tr><th>Tipo</th><th>Fórmula</th><th>Unidade</th></tr>
+<tr><td><strong>Qualidade</strong></td><td>Total de erros ou desvios ÷ total produzido × 100</td><td>%</td></tr>
+<tr><td><strong>Produtividade</strong></td><td>Total produzido ÷ recursos consumidos. Exemplo: 400 páginas ÷ 5 digitalizadores = 80 páginas por digitalizador por hora</td><td><strong>Nunca %</strong> (as unidades são diferentes)</td></tr>
+<tr><td><strong>Capacidade ou saída</strong></td><td>Total produzido ÷ intervalo de tempo. Exemplo: pacientes atendidos por mês</td><td>Unidades por tempo</td></tr>
+</table></div>
+<div class="exam"><span class="lbl">Cai na prova</span>
+<ul>
+<li>Prefira o indicador de <strong>não qualidade</strong>: "10% reprovados" motiva a melhoria, enquanto o mesmo dado dito como "90% aprovados" pode gerar acomodação.</li>
+<li>Um indicador de produtividade <strong>não se expressa em %</strong>.</li>
+<li><strong>Nunca use indicador para punir pessoas</strong>, senão os dados passam a ser distorcidos.</li>
+</ul>
+</div>
+<div class="cards c2">
+<div class="card"><h4>Por que usar indicadores</h4><ul><li>Monitorar o desempenho em cada nível</li><li>Avaliar a aderência ao plano estratégico</li><li>Estimar custos e servir de base ao planejamento</li><li>Antecipar riscos</li><li><strong>Apontar quais processos precisam de melhoria</strong></li><li>Mostrar desempenho aos clientes e fazer benchmarking</li></ul></div>
+<div class="card"><h4>Dimensões a equilibrar</h4><ul><li>Tempo</li><li>Qualidade</li><li>Custo (isolado, não mostra a realidade)</li><li>Flexibilidade</li><li>Inovação</li><li>Impactos ambientais</li><li>Segurança</li><li>Governança e ética</li></ul></div>
+<div class="card"><h4>Medições de exemplo</h4><ul><li>WIP (trabalho em processo)</li><li><strong>Lead time = WIP ÷ taxa de conclusão</strong></li><li>Variação da demanda</li><li>Rendimento de primeira passagem</li><li>Tempo de parada</li><li>Curva de aprendizagem</li><li>Defeitos x capacidade sigma</li></ul><p><span class="compl">Complemento</span>A fórmula de lead time é a Lei de Little.</p></div>
+<div class="card"><h4>Critérios de um bom indicador</h4><p><strong>Estratégicos:</strong></p><ul><li>Baseado nos requisitos do cliente</li><li>Importante para o negócio</li><li>Útil para definir metas</li><li>Integrado à estratégia</li></ul><p><strong>Operacionais:</strong></p><ul><li>Sólido e confiável</li><li>Mensurável</li><li>Barato de implementar</li></ul></div>
+</div>
+<h3>Ficha do indicador: exemplo de aula</h3>
+<div class="table-scroll"><table class="compact">
+<tr><th>Campo</th><th>Eficiência de corte</th></tr>
+<tr><td><strong>Unidade</strong></td><td>% (percentual)</td></tr>
+<tr><td><strong>O que mede</strong></td><td>O percentual do tempo disponível em que há agregação de valor (corte)</td></tr>
+<tr><td><strong>Fórmula</strong></td><td>Horas de corte ÷ horas disponíveis</td></tr>
+<tr><td><strong>Frequência</strong></td><td>Diária, com consolidação semanal</td></tr>
+<tr><td><strong>Estratificações</strong></td><td>Por grupo de máquinas, máquina e turno</td></tr>
+<tr><td><strong>Meta e limites</strong></td><td>Meta de 40%, limite inferior de 35%, sem limite superior</td></tr>
+<tr><td><strong>Variáveis que influenciam</strong></td><td>Horas produtivas aumentam o indicador; refeições e feriados o reduzem</td></tr>
+<tr><td><strong>Responsáveis</strong></td><td>Analista de produção elabora; gerentes de fabricação e planejamento e o diretor de operações analisam</td></tr>
+</table></div>
+<p>A apostila acrescenta outros campos: uma <strong>sigla única</strong>, a periodicidade, a fonte e o destino. O objetivo deve usar um <strong>verbo de medição no infinitivo</strong>, como medir ou apurar; nunca aumentar ou reduzir.</p>
+<p><strong>Drill down:</strong> a diretriz estratégica ("otimizar processos industriais") se desdobra no plano tático (TPM, erro zero, expansão da fábrica) e daí no plano operacional (nova linha, layout, inspeção).</p>
+<div class="cards c2">
+<div class="card"><h4>Problemas na implementação</h4><ul><li>Estratégia mal comunicada</li><li>Pessoas cobradas sem saber por quê nem por quem</li><li>Metas inatingíveis ou sem sentido</li><li>Gestores olhando só o próprio resultado</li></ul></div>
+<div class="card"><h4>Problemas no uso</h4><ul><li>Dados indisponíveis</li><li><strong>Medir o que se consegue, e não o que se deveria</strong></li><li>Foco em punição em vez das causas</li><li>Avaliar pessoas só por indicadores</li><li>Manipulação de dados</li></ul></div>
+</div>
+<div class="versus">
+<div class="vs vs-a"><h4>Eficiência</h4><p>Ligada aos <strong>processos</strong>: fazer certo as coisas, com o melhor uso dos recursos.</p></div>
+<div class="vs vs-b"><h4>Eficácia</h4><p>Ligada aos <strong>resultados e metas</strong>: fazer as coisas certas. A curva ótima da excelência combina as duas.</p></div>
+</div>
+</section>
+
+<!-- ============ GOVERNANCA ============ -->
+<section id="governanca">
+<h2>Governança de Processos e Pessoas</h2>
+<div class="cards c2">
+<div class="card"><h4>Benefícios da governança de processos</h4><ul><li>Unidades comprometidas com os próprios processos</li><li>Sistemas aderentes às regras de negócio</li><li>Conhecimento <strong>impessoal e não proprietário</strong></li><li>Difusão do conhecimento institucional</li><li>Otimização de recursos</li><li>Identificação de competências e alocação de pessoas</li><li>Orientação para revisar a estrutura organizacional</li></ul></div>
+<div class="card"><h4>Fayol: os 14 princípios</h4><p>Divisão do trabalho, autoridade e responsabilidade, disciplina, unidade de comando, unidade de direção, subordinação do interesse individual ao geral, remuneração, centralização, cadeia escalar, ordem, equidade, estabilidade do pessoal, iniciativa e espírito de equipe.</p><p>As funções administrativas são prever, organizar, comandar, coordenar e controlar.</p></div>
+</div>
+<div class="key"><span class="lbl">◆ Conceito-chave · o fator humano</span><p>O êxito das melhorias depende das pessoas. Isso pede três coisas:</p><ul><li>Equipes de alta performance.</li><li>Comitês de melhoria (Deming) formados por quem conhece o processo.</li><li>Um ambiente que estimule a postura proativa e uma atitude <strong>preventiva</strong>, não apenas corretiva.</li></ul></div>
+<div class="note"><span class="lbl">Bibliografia e referências</span>
+<ul>
+<li>ARAÚJO, GARCIA e MARTINEZ. <em>Gestão de processos</em>. Atlas, 2017.</li>
+<li>CAVALCANTI. <em>Modelagem de processos de negócios</em>. Brasport, 2017.</li>
+<li>ABPMP. <strong>BPM CBOK v4</strong>.</li>
+<li>DAYCHOUM. <em>40+20 Ferramentas e Técnicas de Gerenciamento</em>. Brasport, 2018.</li>
+<li>Prêmios e modelos de gestão: FNQ/MEG, Baldrige e Deming Prize.</li>
+<li>ISO 56002, a norma de inovação.</li>
+<li>APQC PCF, taxonomia de processos aplicável a qualquer setor.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ RECALL ============ -->
+<section id="recall">
+<h2>Recall Ativo</h2>
+<div class="recall"><p><span class="rn">01</span>Defina processo segundo Rummler &amp; Brache e explique o papel do fornecedor, do processador e do cliente.</p></div>
+<div class="recall"><p><span class="rn">02</span>Qual a diferença entre Gestão DE processos e Gestão POR processos? Dê uma ferramenta típica de cada.</p></div>
+<div class="recall"><p><span class="rn">03</span>Diferencie processos primários, de apoio e de controle e dê um exemplo de cada na Fábrica de Bolos da Vovó.</p></div>
+<div class="recall"><p><span class="rn">04</span>O que é um handoff e por que ele é o ponto mais frágil de um processo? Como as raias ajudam?</p></div>
+<div class="recall"><p><span class="rn">05</span>Quais são as fases do ciclo de vida BPM (CBOK) e em qual delas se faz o AS-IS x TO-BE?</p></div>
+<div class="recall"><p><span class="rn">06</span>Quando a amplitude da mudança é alta, o processo atual vai para To Be ou para Should Be?</p></div>
+<div class="recall"><p><span class="rn">07</span>Associe cada notação à sua origem: BPMN, UML, Fluxograma, EPC, IDEF e VSM.</p></div>
+<div class="recall"><p><span class="rn">08</span>Em BPMN, qual a diferença entre fluxo de sequência e fluxo de mensagem? E entre gateway exclusivo e gateway paralelo?</p></div>
+<div class="recall"><p><span class="rn">09</span>Em que etapa do PDCA começa a análise de um processo? Qual a sequência-mestra até a solução?</p></div>
+<div class="recall"><p><span class="rn">10</span>PDCA x DMAIC: qual a origem, quando usar e quais as ferramentas típicas de cada?</p></div>
+<div class="recall"><p><span class="rn">11</span>Calcule a GUT de um problema com G=4, U=5 e T=3. Qual o valor máximo possível? Para que a GUT não serve?</p></div>
+<div class="recall"><p><span class="rn">12</span>O que significa cada letra da Matriz BASICO, e por que o Investimento recebe nota inversa?</p></div>
+<div class="recall"><p><span class="rn">13</span>Diferencie 5W1H de 5W2H. O que é o "S" do 5W2H1S?</p></div>
+<div class="recall"><p><span class="rn">14</span>No FMEA, como a detectabilidade afeta o risco? O que se compara antes e depois da ação?</p></div>
+<div class="recall"><p><span class="rn">15</span>Por que um indicador de produtividade não pode ser expresso em percentual? Monte um indicador de qualidade e um de capacidade.</p></div>
+<div class="recall"><p><span class="rn">16</span>Escolha um processo da sua empresa e descreva, em 6 passos, como aplicaria AS-IS, GUT, Ishikawa, TO-BE, 5W2H e KPIs para melhorá-lo.</p></div>
+</section>
+
+</div>
+</body>
+</html>

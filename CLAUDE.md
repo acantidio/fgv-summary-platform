@@ -55,10 +55,10 @@ color: purple           # purple | amber | teal | blue | rose — pick one not o
 | purple | Estratégia Corporativa · Supply Chain Management |
 | blue | Transformação Digital · Gestão de Projetos e Criação de Valor |
 | amber | Análise de Demonstrativos Contábeis |
-| teal | Gestão de Serviços |
+| teal | Gestão de Serviços · Gestão de Processos (BPM) |
 | rose | Liderança e Gestão de Equipes |
 
-Next subject: pick amber, teal or rose (one subject each).
+Next subject: pick amber or rose (one subject each).
 
 Rotate through colors; each new subject gets the next available or least-used color.
 
@@ -146,13 +146,26 @@ Many slides are **image-only** (diagrams, canvases, matrices) and extract as emp
 
 Classes may be run on an online board with the group's work. A plain fetch returns an empty JS shell; boards need a real browser. For Mural, a public link allows **"Enter as a visitor"** (asks for a display name — use a neutral one like "Visitante"; other participants may see it). The board content is in the JSON response of `GET /api/v0/content/murals/<workspace>.<id>/widgets` — capture it with Playwright (`playwright-core` + the Chromium in `~/Library/Caches/ms-playwright/`) instead of screenshotting. Child widgets have coordinates **relative to their parent frame** (`properties.parentId`); template images (`PhotoWidget.photoURL`) resolve to signed URLs in the `/assets` response (they expire in ~15 min). Save a clean Markdown extract as `extracted/mural-<group>.md`. The Gestão de Projetos subject is the reference example.
 
+### 2b. Professor audio/video (e.g. WhatsApp clip about the exam)
+
+Transcribe locally — nothing is uploaded. `ffmpeg` and `whisper` are not installed system-wide; use a throwaway venv with `faster-whisper` + `imageio-ffmpeg` (bundled ffmpeg binary):
+
+```bash
+python3 -m venv /tmp/fgv-whisper && /tmp/fgv-whisper/bin/pip install faster-whisper imageio-ffmpeg
+FF=$(/tmp/fgv-whisper/bin/python -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+$FF -i video.mp4 -vn -ac 1 -ar 16000 $D/<name>.wav          # audio is gitignored
+HF_HUB_DISABLE_XET=1 /tmp/fgv-whisper/bin/python -c "from faster_whisper import WhisperModel; ..."  # model large-v3-turbo, language='pt'
+```
+
+The first run downloads the ~1.6 GB model to `~/.cache/huggingface` (≈20 min at ~1 MB/s; the default xet transfer can stall at 0 bytes — `HF_HUB_DISABLE_XET=1` fixes it). Save the transcript as `extracted/<name>-transcricao.md`; exam hints from the professor go in a `[!EXAM]` callout at the top of the page (Gestão de Processos is the reference example).
+
 ### 3. Assemble the raw content file
 
 `content/[slug].md` = frontmatter + the extracted Markdown concatenated under `# Slides — …`, `# Apostila — …`, `# Dinâmica — …`, `# Mural — …` headings (image markers stripped).
 
 ### 4. Enrich and render
 
-Either run `npm run enrich` / `npm run render` (API, via 1Password), or — as done for Supply Chain and Gestão de Projetos — write `content/enriched/[slug].md` and `docs/[slug]/index.html` in-session, reusing the CSS system of an existing subject page (e.g. `docs/gestao-de-projetos/index.html`). Rules for in-session enrichment:
+Either run `npm run enrich` / `npm run render` (API, via 1Password), or — as done for Supply Chain, Gestão de Projetos and Gestão de Processos — write `content/enriched/[slug].md` and `docs/[slug]/index.html` in-session, reusing the CSS system of an existing subject page (e.g. `docs/gestao-de-projetos/index.html`). Rules for in-session enrichment:
 - Mark anything not in the teacher's material as **"Complemento"** (e.g. a standard formula the slides omit).
 - When sources contradict each other (e.g. a dinâmica table vs. the slide), follow the slide/board, and call out the contradiction in a `[!EXAM]` callout.
 - Analyses of exercises are labeled "não é gabarito oficial".
@@ -256,7 +269,7 @@ Today these files are processed by hand (see "Subjects Built from Teacher Materi
 
 ## What NOT to Do
 
-- Never edit `docs/*.html` or `content/enriched/*.md` of an API-generated subject by hand — regenerate them with `render.js` / `enrich.js`. Exception: subjects authored in-session (Path B: Supply Chain, Gestão de Projetos) have no API-generated version, so their files are edited directly — re-running `npm run render`/`enrich` on them would replace the hand-built version.
+- Never edit `docs/*.html` or `content/enriched/*.md` of an API-generated subject by hand — regenerate them with `render.js` / `enrich.js`. Exception: subjects authored in-session (Path B: Supply Chain, Gestão de Projetos, Gestão de Processos) have no API-generated version, so their files are edited directly — re-running `npm run render`/`enrich` on them would replace the hand-built version.
 - Never commit with failing tests
 - Never edit the `SYSTEM_PROMPT` in `render.js` unless the design needs to change globally
 - Do not add JavaScript to the output pages — the design is intentionally JS-free
